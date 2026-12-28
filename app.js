@@ -129,7 +129,7 @@ function words(){
   list()
 }
 function gap(w){
-  if(w.en.length<3||!/^[a-z]+(?: [a-z]+)*$/i.test(w.en))return
+  if(w.en.length<2||!/^[a-z]+(?: [a-z]+)*$/i.test(w.en))return
   const re=new RegExp('\\b'+w.en+'\\b','ig')
   const matches=w.sentence.match(re)
   if(matches?.length!==1)return

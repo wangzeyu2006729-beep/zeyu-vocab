@@ -108,6 +108,42 @@ for(const [en,entry,family,extra] of [
   }
  ],
  [
+  "an",
+  {
+   "pos": "冠词",
+   "zh": "一个，用于元音音素前",
+   "phrases": "an important factor 一个重要因素；an hour 一小时",
+   "sentence": "The discovery provided an unexpected clue."
+  },
+  {
+   "pos": "冠词",
+   "word": "a",
+   "meaning": "冠词 · 用于辅音音素前",
+   "example": "The town has ___ university near the river.",
+   "more": "按发音选择 a 或 an。university 以辅音音素开头，hour 的 h 不发音。",
+   "relation": "语法用法"
+  },
+  null
+ ],
+ [
+  "appear",
+  {
+   "pos": "v.",
+   "zh": "出现；似乎，显得",
+   "phrases": "appear to do 似乎做…；appear in 出现在…中",
+   "sentence": "New leaves appear after the first warm days."
+  },
+  {
+   "pos": "v.",
+   "word": "appears",
+   "meaning": "第三人称单数 · 出现",
+   "example": "A small bud ___ at the tip of each branch in spring.",
+   "more": "appearance n. 出现、外观；disappear v. 消失。主语为单数时用 appears。",
+   "relation": "词形变化"
+  },
+  null
+ ],
+ [
   "archaeologist",
   {
    "pos": "n.",
@@ -178,6 +214,42 @@ for(const [en,entry,family,extra] of [
    "note": "-er 表示人。astronomy 是学科名称。",
    "relation": "用法拓展"
   }
+ ],
+ [
+  "be",
+  {
+   "pos": "动词",
+   "zh": "是，处于；构成被动语态或进行时",
+   "phrases": "are formed 被形成；be composed of 由…组成",
+   "sentence": "The samples may be stored in separate containers."
+  },
+  {
+   "pos": "动词",
+   "word": "are",
+   "meaning": "一般现在时 · 复数主语",
+   "example": "The particles ___ held together by weak forces.",
+   "more": "am、is、are 用于现在时；was、were 用于过去时；过去分词是 been。",
+   "relation": "语法用法"
+  },
+  null
+ ],
+ [
+  "become",
+  {
+   "pos": "v.",
+   "zh": "变成，成为",
+   "phrases": "become available 开始可用；become aware of 意识到",
+   "sentence": "Isolated regions can become centers of trade."
+  },
+  {
+   "pos": "v.",
+   "word": "became",
+   "meaning": "过去式 · 成为",
+   "example": "In the nineteenth century, the town ___ a major port.",
+   "more": "become → became → become。become 后可接形容词或名词。",
+   "relation": "词形变化"
+  },
+  null
  ],
  [
   "beneath",
@@ -341,6 +413,24 @@ for(const [en,entry,family,extra] of [
   null
  ],
  [
+  "common",
+  {
+   "pos": "adj.",
+   "zh": "常见的，共同的",
+   "phrases": "be common among 在…中常见；have in common 有共同之处",
+   "sentence": "Seasonal flooding is common in this area."
+  },
+  {
+   "pos": "adj.",
+   "word": "commonly",
+   "meaning": "副词 · 通常，普遍地",
+   "example": "This species is ___ found near rivers.",
+   "more": "uncommon adj. 不常见的；it is common for someone to do 某人做某事很常见。",
+   "relation": "同族词"
+  },
+  null
+ ],
+ [
   "compost",
   {
    "pos": "n./v.",
@@ -449,6 +539,24 @@ for(const [en,entry,family,extra] of [
   null
  ],
  [
+  "consumer",
+  {
+   "pos": "n.",
+   "zh": "消费者；生态系统中的消费者",
+   "phrases": "consumer demand 消费者需求；primary consumer 初级消费者",
+   "sentence": "A rabbit is a primary consumer in this food chain."
+  },
+  {
+   "pos": "n.",
+   "word": "consumers",
+   "meaning": "复数 · 消费者",
+   "example": "Higher prices can affect the choices of individual ___.",
+   "more": "consumers’ 指多个消费者的，撇号放在复数 s 后。consume v. 消耗。",
+   "relation": "词形变化"
+  },
+  null
+ ],
+ [
   "cottage",
   {
    "pos": "n.",
@@ -533,6 +641,24 @@ for(const [en,entry,family,extra] of [
   null
  ],
  [
+  "describe",
+  {
+   "pos": "v.",
+   "zh": "描述，说明",
+   "phrases": "describe A as B 将 A 描述为 B；describe in detail 详细说明",
+   "sentence": "The diagrams describe how the engine works."
+  },
+  {
+   "pos": "v.",
+   "word": "description",
+   "meaning": "名词 · 描述",
+   "example": "The report contains a detailed ___ of the site.",
+   "more": "descriptive adj. 描述性的；described 过去分词。",
+   "relation": "同族词"
+  },
+  null
+ ],
+ [
   "domestication",
   {
    "pos": "n.",
@@ -599,6 +725,24 @@ for(const [en,entry,family,extra] of [
   }
  ],
  [
+  "efficiently",
+  {
+   "pos": "adv.",
+   "zh": "高效地，有效率地",
+   "phrases": "use resources efficiently 高效利用资源；operate efficiently 高效运行",
+   "sentence": "The new system distributes heat efficiently."
+  },
+  {
+   "pos": "adv.",
+   "word": "efficiency",
+   "meaning": "名词 · 效率",
+   "example": "Better insulation improves energy ___.",
+   "more": "efficient adj. 效率高的；effective 强调有效果。",
+   "relation": "同族词"
+  },
+  null
+ ],
+ [
   "elasticity",
   {
    "pos": "n.",
@@ -613,6 +757,24 @@ for(const [en,entry,family,extra] of [
    "example": "Demand is price ___ when the absolute value of its price elasticity exceeds one.",
    "more": "inelastic adj. 缺乏弹性的；elasticities n. 多种弹性系数",
    "relation": "同族词"
+  },
+  null
+ ],
+ [
+  "emerge",
+  {
+   "pos": "v.",
+   "zh": "出现，兴起；显现",
+   "phrases": "emerge from 从…中出现；emerge as 逐渐成为",
+   "sentence": "New patterns emerge as more data become available."
+  },
+  {
+   "pos": "v.",
+   "word": "emerged",
+   "meaning": "过去式 · 兴起",
+   "example": "A new field of research ___ in the 1980s.",
+   "more": "emergence n. 出现；emerging adj. 新兴的。",
+   "relation": "词形变化"
   },
   null
  ],
@@ -677,6 +839,24 @@ for(const [en,entry,family,extra] of [
   null
  ],
  [
+  "external",
+  {
+   "pos": "adj.",
+   "zh": "外部的，外来的",
+   "phrases": "external factors 外部因素；external pressure 外部压力",
+   "sentence": "An external frame supports the roof."
+  },
+  {
+   "pos": "adj.",
+   "word": "externally",
+   "meaning": "副词 · 在外部",
+   "example": "In many fish species, eggs are fertilized ___.",
+   "more": "internal 内部的；external structure 外部结构。",
+   "relation": "同族词"
+  },
+  null
+ ],
+ [
   "feat",
   {
    "pos": "n.",
@@ -735,6 +915,24 @@ for(const [en,entry,family,extra] of [
    "note": "forage for food 外出寻找食物。",
    "relation": "用法拓展"
   }
+ ],
+ [
+  "fruiting body",
+  {
+   "pos": "n.",
+   "zh": "子实体，真菌形成孢子的结构",
+   "phrases": "form a fruiting body 形成子实体；fungal fruiting bodies 真菌子实体",
+   "sentence": "The fruiting body develops from a network of fungal threads."
+  },
+  {
+   "pos": "n.",
+   "word": "fruiting",
+   "meaning": "现在分词作定语 · 形成子实体的",
+   "example": "The fungus produces a visible ___ body in autumn.",
+   "more": "fruit 在生物学中可作动词。fruiting body 的复数是 fruiting bodies。",
+   "relation": "词形变化"
+  },
+  null
  ],
  [
   "glacier",
@@ -803,6 +1001,42 @@ for(const [en,entry,family,extra] of [
   }
  ],
  [
+  "in real time",
+  {
+   "pos": "介词短语",
+   "zh": "实时地，即时地",
+   "phrases": "monitor in real time 实时监测；real-time data 实时数据",
+   "sentence": "The sensor transmits measurements in real time."
+  },
+  {
+   "pos": "介词短语",
+   "word": "real-time",
+   "meaning": "形容词 · 实时的",
+   "example": "Satellites provide ___ images of the storm.",
+   "more": "作前置定语通常加连字符，in real time 中不用连字符。",
+   "relation": "同族词"
+  },
+  null
+ ],
+ [
+  "in response to",
+  {
+   "pos": "介词短语",
+   "zh": "作为对…的反应，为回应…",
+   "phrases": "in response to changes 随变化而作出反应；respond to 对…作出反应",
+   "sentence": "Animals alter their behavior in response to seasonal changes."
+  },
+  {
+   "pos": "介词短语",
+   "word": "response",
+   "meaning": "名词 · 反应",
+   "example": "Some plants close their leaves in ___ to touch.",
+   "more": "respond v. 回应；responsive adj. 反应敏捷的。此处 to 是介词。",
+   "relation": "同族词"
+  },
+  null
+ ],
+ [
   "in search of",
   {
    "pos": "介词短语",
@@ -817,6 +1051,24 @@ for(const [en,entry,family,extra] of [
    "example": "The birds were ___ for food along the shore.",
    "more": "search n./v. 搜寻；search an area 搜查一个区域",
    "relation": "词形变化"
+  },
+  null
+ ],
+ [
+  "incorporate",
+  {
+   "pos": "v.",
+   "zh": "纳入，包含，使成为一部分",
+   "phrases": "incorporate A into B 将 A 纳入 B；incorporate feedback 吸收反馈",
+   "sentence": "Engineers incorporate cooling systems into the design."
+  },
+  {
+   "pos": "v.",
+   "word": "incorporation",
+   "meaning": "名词 · 纳入，合并",
+   "example": "The ___ of recycled material reduced costs.",
+   "more": "incorporated 过去分词；incorporating 现在分词。",
+   "relation": "同族词"
   },
   null
  ],
@@ -911,6 +1163,60 @@ for(const [en,entry,family,extra] of [
   null
  ],
  [
+  "investigation",
+  {
+   "pos": "n.",
+   "zh": "调查，研究，探究",
+   "phrases": "conduct an investigation 开展调查；an investigation into 对…的研究",
+   "sentence": "The investigation revealed a link between diet and migration."
+  },
+  {
+   "pos": "n.",
+   "word": "investigations",
+   "meaning": "名词复数 · 多项研究",
+   "example": "Several independent ___ reached similar conclusions.",
+   "more": "investigate v. 调查；investigator n. 调查者、研究人员。",
+   "relation": "词形变化"
+  },
+  null
+ ],
+ [
+  "layer",
+  {
+   "pos": "n./v.",
+   "zh": "层，层次；分层放置",
+   "phrases": "a layer of 一层…；sedimentary layers 沉积层",
+   "sentence": "A layer of snow protects the roots from frost."
+  },
+  {
+   "pos": "n./v.",
+   "word": "layers",
+   "meaning": "名词复数 · 多层",
+   "example": "The cliff exposes several ___ of rock.",
+   "more": "layered adj. 分层的；layering n. 分层。",
+   "relation": "词形变化"
+  },
+  null
+ ],
+ [
+  "leave",
+  {
+   "pos": "v.",
+   "zh": "离开；留下，使处于某状态",
+   "phrases": "leave behind 留下；leave a trace 留下痕迹",
+   "sentence": "Retreating glaciers leave piles of rock behind."
+  },
+  {
+   "pos": "v.",
+   "word": "leaving",
+   "meaning": "现在分词 · 留下",
+   "example": "The lake dried up, ___ a layer of salt on the ground.",
+   "more": "leave → left → left。句末 leaving 常引出前面动作的结果。",
+   "relation": "词形变化"
+  },
+  null
+ ],
+ [
   "legitimate",
   {
    "pos": "adj.",
@@ -983,6 +1289,24 @@ for(const [en,entry,family,extra] of [
   }
  ],
  [
+  "living space",
+  {
+   "pos": "n.",
+   "zh": "生活空间，居住空间",
+   "phrases": "limited living space 有限的生活空间；compete for space 争夺空间",
+   "sentence": "Population growth reduced the available living space."
+  },
+  {
+   "pos": "n.",
+   "word": "living",
+   "meaning": "现在分词作定语 · 生活的",
+   "example": "The renovation created more ___ space for the family.",
+   "more": "living organisms 生物；living conditions 生活条件。",
+   "relation": "词形变化"
+  },
+  null
+ ],
+ [
   "lounge",
   {
    "pos": "n./v.",
@@ -1029,6 +1353,24 @@ for(const [en,entry,family,extra] of [
    "note": "a lump of clay 一块黏土；a lump sum 一次性支付的款项。",
    "relation": "用法拓展"
   }
+ ],
+ [
+  "material",
+  {
+   "pos": "n./adj.",
+   "zh": "材料，物质；物质的",
+   "phrases": "raw materials 原材料；organic material 有机物质",
+   "sentence": "The sample contains volcanic material."
+  },
+  {
+   "pos": "n./adj.",
+   "word": "materials",
+   "meaning": "名词复数 · 多种材料",
+   "example": "The builders tested three different ___.",
+   "more": "指物质时 material 可作不可数名词，指不同种类的材料时可数。",
+   "relation": "词形变化"
+  },
+  null
  ],
  [
   "meditation",
@@ -1127,6 +1469,24 @@ for(const [en,entry,family,extra] of [
   }
  ],
  [
+  "moral",
+  {
+   "pos": "adj./n.",
+   "zh": "道德的，伦理的；寓意",
+   "phrases": "moral conflict 道德冲突；a moral dilemma 道德困境",
+   "sentence": "The novel explores a difficult moral choice."
+  },
+  {
+   "pos": "adj./n.",
+   "word": "morality",
+   "meaning": "名词 · 道德，道德观",
+   "example": "The play raises questions about duty and ___.",
+   "more": "morally adv. 道德上；morale n. 士气，注意末尾多 e。",
+   "relation": "同族词"
+  },
+  null
+ ],
+ [
   "municipality",
   {
    "pos": "n.",
@@ -1169,6 +1529,24 @@ for(const [en,entry,family,extra] of [
   null
  ],
  [
+  "natural",
+  {
+   "pos": "adj.",
+   "zh": "自然的，天然的",
+   "phrases": "natural resources 自然资源；natural selection 自然选择",
+   "sentence": "Rainfall is part of a natural cycle."
+  },
+  {
+   "pos": "adj.",
+   "word": "naturally",
+   "meaning": "副词 · 自然地，天然地",
+   "example": "This mineral occurs ___ in volcanic rocks.",
+   "more": "nature n. 自然、本质；naturally 中保留原词尾 l，再加 ly。",
+   "relation": "同族词"
+  },
+  null
+ ],
+ [
   "nectar",
   {
    "pos": "n.",
@@ -1182,6 +1560,24 @@ for(const [en,entry,family,extra] of [
    "meaning": "复数 · 蜜腺",
    "example": "Flowers produce nectar in specialized glands called ___.",
    "more": "nectary n. 蜜腺；nectar-rich adj. 富含花蜜的",
+   "relation": "词形变化"
+  },
+  null
+ ],
+ [
+  "network",
+  {
+   "pos": "n.",
+   "zh": "网络，网状结构",
+   "phrases": "a network of …构成的网络；a transport network 交通网",
+   "sentence": "Roots form a network beneath the forest floor."
+  },
+  {
+   "pos": "n.",
+   "word": "networks",
+   "meaning": "名词复数 · 多个网络",
+   "example": "The study compares two river ___.",
+   "more": "network of 后接复数名词时，谓语仍取决于中心词 network 的单复数。",
    "relation": "词形变化"
   },
   null
@@ -1219,6 +1615,42 @@ for(const [en,entry,family,extra] of [
    "example": "Roots absorb essential ___ from the soil.",
    "more": "nutrition n. 营养、营养学；nutritional adj. 营养的；nutritious adj. 有营养的",
    "relation": "词形变化"
+  },
+  null
+ ],
+ [
+  "occupy",
+  {
+   "pos": "v.",
+   "zh": "占据，占用；居住于",
+   "phrases": "occupy space 占用空间；occupy a niche 占据生态位",
+   "sentence": "Different species occupy different parts of the forest."
+  },
+  {
+   "pos": "v.",
+   "word": "occupied",
+   "meaning": "过去式 · 占据",
+   "example": "Early settlers ___ the fertile land near the river.",
+   "more": "occupy → occupies → occupied；occupation n. 占领、职业。",
+   "relation": "词形变化"
+  },
+  null
+ ],
+ [
+  "often",
+  {
+   "pos": "adv.",
+   "zh": "经常，往往",
+   "phrases": "more often than not 多半；as often as 每当，同样频繁地",
+   "sentence": "Plants often grow faster in warmer soil."
+  },
+  {
+   "pos": "adv.",
+   "word": "frequently",
+   "meaning": "副词 · 频繁地",
+   "example": "These storms occur ___ during summer.",
+   "more": "often 可用 more often 和 most often 比较频率，frequently 是近义词。",
+   "relation": "近义词"
   },
   null
  ],
@@ -1261,6 +1693,24 @@ for(const [en,entry,family,extra] of [
    "example": "The compound has several known ___ effects.",
    "more": "pharmacologist n. 药理学家；pharmacy n. 药房、药学",
    "relation": "同族词"
+  },
+  null
+ ],
+ [
+  "pioneer",
+  {
+   "pos": "v./n.",
+   "zh": "开创，率先采用；先驱",
+   "phrases": "pioneer a method 开创一种方法；a pioneer in …领域的先驱",
+   "sentence": "These engineers helped pioneer the use of solar power."
+  },
+  {
+   "pos": "v./n.",
+   "word": "pioneered",
+   "meaning": "过去式 · 开创",
+   "example": "In the 1950s, researchers ___ a new technique for measuring rainfall.",
+   "more": "pioneering adj. 开创性的；pioneers n. 先驱。",
+   "relation": "词形变化"
   },
   null
  ],
@@ -1373,6 +1823,60 @@ for(const [en,entry,family,extra] of [
   }
  ],
  [
+  "press",
+  {
+   "pos": "v.",
+   "zh": "压，挤，按",
+   "phrases": "press together 压合；be pressed into 被压成",
+   "sentence": "The machines press loose fibers into flat panels."
+  },
+  {
+   "pos": "v.",
+   "word": "pressed",
+   "meaning": "过去分词 · 被压紧的",
+   "example": "The fibers were ___ together to form sheets.",
+   "more": "press → pressed；pressure n. 压力。注意 be 加过去分词的被动结构。",
+   "relation": "词形变化"
+  },
+  null
+ ],
+ [
+  "process",
+  {
+   "pos": "n./v.",
+   "zh": "过程，工序；处理，加工",
+   "phrases": "a gradual process 渐进过程；process data 处理数据",
+   "sentence": "Turning waste into fuel is a complex process."
+  },
+  {
+   "pos": "n./v.",
+   "word": "processing",
+   "meaning": "名词 · 处理",
+   "example": "The signal requires further ___ before analysis.",
+   "more": "processes 复数或第三人称单数；processed 过去式。注意双写的 ss。",
+   "relation": "同族词"
+  },
+  null
+ ],
+ [
+  "product",
+  {
+   "pos": "n.",
+   "zh": "产品；产物，结果",
+   "phrases": "a finished product 成品；a product of …的产物",
+   "sentence": "The mineral is a product of volcanic activity."
+  },
+  {
+   "pos": "n.",
+   "word": "production",
+   "meaning": "名词 · 生产",
+   "example": "The factory increased its annual ___ of steel.",
+   "more": "produce v. 生产；productive adj. 高产的；productivity n. 生产率。",
+   "relation": "同族词"
+  },
+  null
+ ],
+ [
   "protein",
   {
    "pos": "n.",
@@ -1422,6 +1926,42 @@ for(const [en,entry,family,extra] of [
    "meaning": "过去分词 · 改道",
    "example": "Traffic was ___ to a nearby bridge.",
    "more": "redirection n. 重新定向；redirecting 现在分词",
+   "relation": "词形变化"
+  },
+  null
+ ],
+ [
+  "reduce",
+  {
+   "pos": "v.",
+   "zh": "减少，降低",
+   "phrases": "reduce by 减少了…；reduce to 减少到…",
+   "sentence": "Trees reduce the amount of sunlight reaching the ground."
+  },
+  {
+   "pos": "v.",
+   "word": "reduction",
+   "meaning": "名词 · 减少",
+   "example": "The new policy led to a ___ in waste.",
+   "more": "reduced 过去式；reducing 现在分词。by 表示差值，to 表示终值。",
+   "relation": "同族词"
+  },
+  null
+ ],
+ [
+  "release",
+  {
+   "pos": "v./n.",
+   "zh": "释放，排放；发布",
+   "phrases": "release spores 释放孢子；the release of energy 能量的释放",
+   "sentence": "Some seeds release oils when crushed."
+  },
+  {
+   "pos": "v./n.",
+   "word": "releases",
+   "meaning": "第三人称单数 · 释放",
+   "example": "Each capsule ___ its contents when the outer layer dissolves.",
+   "more": "released 过去式；releasing 现在分词。注意词尾 e 后加 s。",
    "relation": "词形变化"
   },
   null
@@ -1607,6 +2147,42 @@ for(const [en,entry,family,extra] of [
   null
  ],
  [
+  "soil",
+  {
+   "pos": "n.",
+   "zh": "土壤，土地",
+   "phrases": "soil erosion 水土流失；soil fertility 土壤肥力",
+   "sentence": "Plant roots anchor the soil on steep slopes."
+  },
+  {
+   "pos": "n.",
+   "word": "soils",
+   "meaning": "复数 · 不同种类的土壤",
+   "example": "Sandy and clay-rich ___ retain different amounts of water.",
+   "more": "soil 泛指土壤时通常不可数，指土壤类型时可数。",
+   "relation": "词形变化"
+  },
+  null
+ ],
+ [
+  "solid",
+  {
+   "pos": "adj./n.",
+   "zh": "固体的，坚实的；固体",
+   "phrases": "solid rock 坚硬的岩石；solid evidence 可靠的证据",
+   "sentence": "As the temperature drops, the liquid becomes solid."
+  },
+  {
+   "pos": "adj./n.",
+   "word": "solidify",
+   "meaning": "动词 · 凝固",
+   "example": "Molten rock begins to ___ as it cools.",
+   "more": "solidification n. 凝固；solidly adv. 牢固地。",
+   "relation": "同族词"
+  },
+  null
+ ],
+ [
   "squirrel",
   {
    "pos": "n.",
@@ -1697,6 +2273,24 @@ for(const [en,entry,family,extra] of [
   }
  ],
  [
+  "technique",
+  {
+   "pos": "n.",
+   "zh": "技术，方法，技巧",
+   "phrases": "a research technique 研究方法；develop a technique 开发一种技术",
+   "sentence": "The technique allows researchers to measure tiny changes."
+  },
+  {
+   "pos": "n.",
+   "word": "techniques",
+   "meaning": "名词复数 · 多种技巧",
+   "example": "Several dating ___ were used to estimate the age of the site.",
+   "more": "technique 强调具体方法；technology 指技术体系。注意 que 结尾。",
+   "relation": "词形变化"
+  },
+  null
+ ],
+ [
   "temperature",
   {
    "pos": "n.",
@@ -1711,6 +2305,96 @@ for(const [en,entry,family,extra] of [
    "example": "Nighttime ___ often fall below freezing.",
    "more": "temperature-sensitive adj. 对温度敏感的；temperate 意为温带的、温和的",
    "relation": "词形变化"
+  },
+  null
+ ],
+ [
+  "test",
+  {
+   "pos": "v./n.",
+   "zh": "检验，测试；试验",
+   "phrases": "test a hypothesis 检验假设；put to the test 使接受检验",
+   "sentence": "Researchers test the theory against new evidence."
+  },
+  {
+   "pos": "v./n.",
+   "word": "testing",
+   "meaning": "动名词 · 测试",
+   "example": "The instrument requires careful ___ before use.",
+   "more": "test 在研究语境常指检验观点或假设。",
+   "relation": "同族词"
+  },
+  null
+ ],
+ [
+  "that",
+  {
+   "pos": "关系代词/连词",
+   "zh": "引导限定性定语从句或内容从句",
+   "phrases": "evidence that 表明…的证据；so that 以便",
+   "sentence": "The cells that absorb water are near the root tip."
+  },
+  {
+   "pos": "关系代词/连词",
+   "word": "that",
+   "meaning": "关系代词 · 连接先行词与从句",
+   "example": "The molecules ___ bind to these receptors vary in size.",
+   "more": "that 作从句主语时不可省略。先行词为物时也可用 which。",
+   "relation": "语法用法"
+  },
+  null
+ ],
+ [
+  "the",
+  {
+   "pos": "定冠词",
+   "zh": "特指已知的事物或上下文限定的对象",
+   "phrases": "the price of …的价格；the same as 和…一样",
+   "sentence": "The amount of rainfall varies by region."
+  },
+  {
+   "pos": "定冠词",
+   "word": "the",
+   "meaning": "定冠词 · 回指已提到的对象",
+   "example": "A new bridge opened in May. By June, ___ bridge was carrying heavy traffic.",
+   "more": "the 没有单复数变化。再次提到同一个事物时常用 the。",
+   "relation": "语法用法"
+  },
+  null
+ ],
+ [
+  "they",
+  {
+   "pos": "代词",
+   "zh": "他们，她们，它们",
+   "phrases": "they are 它们是；they can 它们能够",
+   "sentence": "As glaciers move, they reshape the landscape."
+  },
+  {
+   "pos": "代词",
+   "word": "them",
+   "meaning": "宾格 · 它们",
+   "example": "The currents carry ___ downstream.",
+   "more": "they 主格；them 宾格；their 形容词性物主代词。先找前文复数指代对象。",
+   "relation": "语法用法"
+  },
+  null
+ ],
+ [
+  "thin",
+  {
+   "pos": "adj./v.",
+   "zh": "薄的，细的；变稀疏",
+   "phrases": "a thin layer 薄层；thin out 逐渐稀疏",
+   "sentence": "Water moves through thin channels in the rock."
+  },
+  {
+   "pos": "adj./v.",
+   "word": "thinner",
+   "meaning": "比较级 · 更薄的",
+   "example": "The ice became ___ as spring approached.",
+   "more": "thin → thinner → thinnest。thinning 表示变薄或疏伐。",
+   "relation": "同族词"
   },
   null
  ],
@@ -1827,6 +2511,78 @@ for(const [en,entry,family,extra] of [
    "relation": "词组"
   },
   null
+ ],
+ [
+  "while",
+  {
+   "pos": "连词",
+   "zh": "而，然而；当…时；尽管",
+   "phrases": "while others 而其他人或事物；while doing 在做…时",
+   "sentence": "The coast is humid, while the interior is dry."
+  },
+  {
+   "pos": "连词",
+   "word": "while",
+   "meaning": "连词 · 表示对比",
+   "example": "Some species migrate, ___ others remain in place.",
+   "more": "此处表对比，可替换为 whereas。表示同时发生时译为当…时。",
+   "relation": "语法用法"
+  },
+  null
+ ],
+ [
+  "will",
+  {
+   "pos": "情态动词",
+   "zh": "将会，表示预期结果",
+   "phrases": "will change 将改变；will be 将会是",
+   "sentence": "A rise in temperature will increase evaporation."
+  },
+  {
+   "pos": "情态动词",
+   "word": "would",
+   "meaning": "情态动词 · 假设的结果",
+   "example": "Without sunlight, most plants ___ stop growing.",
+   "more": "will 后接动词原形，不随主语单复数而改变。",
+   "relation": "语法用法"
+  },
+  null
+ ],
+ [
+  "work",
+  {
+   "pos": "n./v.",
+   "zh": "作品，工作；运转，起作用",
+   "phrases": "works of art 艺术作品；work on 从事",
+   "sentence": "The work combines music and spoken dialogue."
+  },
+  {
+   "pos": "n./v.",
+   "word": "works",
+   "meaning": "名词复数 · 作品",
+   "example": "The gallery displays several early ___ by the same artist.",
+   "more": "表示工作时通常不可数，指文学艺术作品时可数。",
+   "relation": "词形变化"
+  },
+  null
+ ],
+ [
+  "worker bee",
+  {
+   "pos": "n.",
+   "zh": "工蜂",
+   "phrases": "worker bees 工蜂群体；a colony of bees 蜂群",
+   "sentence": "A worker bee may spend hours gathering food."
+  },
+  {
+   "pos": "n.",
+   "word": "worker",
+   "meaning": "名词作定语 · 工蜂的",
+   "example": "A ___ bee performs many tasks inside the hive.",
+   "more": "worker 作定语保持单数，复数是 worker bees。",
+   "relation": "同族词"
+  },
+  null
  ]
 ]){
  glossary.set(en,entry)
@@ -1842,11 +2598,74 @@ function familyView(w,fold=false){
   return fold?`<details><summary>${esc(f.relation)} · ${esc(f.word)}</summary>${body}${contextHtml(w)}</details>`:body
 }
 
+const usageForms=new Map(Object.entries({
+ "adaptation": {
+  "word": "adaptations",
+  "meaning": "复数 · 改编作品，适应性特征",
+  "example": "Several stage ___ of the novel premiered that year.",
+  "note": "艺术语境常指改编作品，生物学语境可指适应性特征。"
+ },
+ "dominate": {
+  "word": "dominated",
+  "meaning": "过去式 · 占主导地位",
+  "example": "For decades, two companies ___ the industry.",
+  "note": "dominate 以 e 结尾，过去式直接加 d。"
+ },
+ "exert": {
+  "word": "exerted",
+  "meaning": "过去式 · 施加",
+  "example": "The expanding gas ___ pressure on the walls of the container.",
+  "note": "exert pressure on 对…施加压力。"
+ },
+ "resident": {
+  "word": "residents",
+  "meaning": "名词复数 · 居民",
+  "example": "Many local ___ opposed the proposal.",
+  "note": "注意 resident 和 residential 的区别。"
+ },
+ "in search of": {
+  "word": "search",
+  "meaning": "名词 · 寻找",
+  "example": "The animals traveled in ___ of shelter.",
+  "note": "in search of 中的 search 不加冠词。"
+ },
+ "intruder": {
+  "word": "intruders",
+  "meaning": "复数 · 闯入者",
+  "example": "The guards kept ___ away from the nest.",
+  "note": "intrude → intruder → intruders。"
+ },
+ "adjust": {
+  "word": "adjusts",
+  "meaning": "第三人称单数 · 调整",
+  "example": "The device automatically ___ the light level.",
+  "note": "主语为单数时，adjust 后加 s。"
+ },
+ "place emphasis on": {
+  "word": "placing",
+  "meaning": "现在分词 · 给予",
+  "example": "The school is ___ more emphasis on writing.",
+  "note": "place 去 e 再加 ing。"
+ },
+ "climate": {
+  "word": "climates",
+  "meaning": "复数 · 不同气候",
+  "example": "The two islands have very different ___.",
+  "note": "气候类型可数。注意区别 climate 与 weather。"
+ },
+ "variation": {
+  "word": "variations",
+  "meaning": "复数 · 差异",
+  "example": "Seasonal ___ in rainfall affect the harvest.",
+  "note": "variation in 后接发生变化的方面。"
+ }
+}))
+const usageOf=w=>usageForms.get(norm(w.en))
 const extraOf=w=>extraForms.get(norm(w.en))
-const variants={emphasize:['emphasise'],mycelia:['myceliums'],archaeological:['archeological'],legitimize:['legitimise'],millenniums:['millennia']}
+const variants={that:['which'],while:['whereas'],emphasize:['emphasise'],mycelia:['myceliums'],archaeological:['archeological'],legitimize:['legitimise'],millenniums:['millennia']}
 function formsFor(w){
   const f=familyOf(w)
-  return [canTransform(w)&&f,extraOf(w)].filter(Boolean)
+  return [canTransform(w)&&f,extraOf(w),usageOf(w)].filter(Boolean)
 }
 function nextForm(w){
   const entries=formsFor(w)
@@ -1857,8 +2676,7 @@ function nextForm(w){
   return entries.find(x=>!history.some(l=>l.target===x.word))||entries[(entries.findIndex(x=>x.word===last?.target)+1)%entries.length]
 }
 function contextHtml(w){
-  const x=extraOf(w)
-  return x?`<div class="usage"><b>${esc(x.word)}</b>　${esc(x.meaning)}<p>${esc(x.example).replace('___','<b>'+esc(x.word)+'</b>')}</p><span>${esc(x.note)}</span></div>`:''
+  return [extraOf(w),usageOf(w)].filter(Boolean).map(x=>`<div class="usage"><b>${esc(x.word)}</b>　${esc(x.meaning)}<p>${esc(x.example).replace('___','<b>'+esc(x.word)+'</b>')}</p><span>${esc(x.note)}</span></div>`).join('')
 }
 
 function studyWord(w){
@@ -1884,7 +2702,7 @@ function wordRow(raw,i){
     </div><button data-i="${i}">编辑</button></article>`
 }
 function wordMatches(w,needle){
-  const fields=[w.en,w.zh,w.source,w.sentence,...Object.values(glossary.get(norm(w.en))||{}),...Object.values(familyOf(w)||{}),...Object.values(extraOf(w)||{})]
+  const fields=[w.en,w.zh,w.source,w.sentence,...Object.values(glossary.get(norm(w.en))||{}),...Object.values(familyOf(w)||{}),...Object.values(extraOf(w)||{}),...Object.values(usageOf(w)||{})]
   return fields.some(x=>x&&norm(x).includes(needle))
 }
 
