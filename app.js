@@ -66,6 +66,7 @@ function review(){
     <div class="preferences"><h2>练习方式</h2><select aria-label="选词范围" id="scope">${options(['到期优先','最近答错','还没练过','全部随机'])}</select>
     <select aria-label="每轮词数" id="size">${[5,10,20,30].map(n=>`<option value="${n}" ${n===10?'selected':''}>每轮 ${n} 词</option>`).join('')}</select></div>
     <div class="formats">${formats.map(([id,title,desc])=>`<button data-mode="${id}" aria-pressed="${id===-1}"><b>${title}</b><span>${desc}</span></button>`).join('')}</div>`
+  $('#paragraph').onclick=passage
   let mode=-1
   function configure(){
     const scope=$('#scope').selectedIndex
@@ -128,16 +129,37 @@ function words(){
   $('#search').oninput=list
   list()
 }
+// Use the same letter split for passages, single sentences and word forms.
+function splitLetters(word){
+  const half=Math.ceil(word.length/2)
+  return {prefix:word.slice(0,half),answer:word.slice(half)}
+}
+function completion(sentence,term,offset){
+  const parts=Array.from(term.matchAll(/[a-z]{2,}/ig))
+  if(!parts.length||offset<0)return
+  const part=parts.sort((a,b)=>b[0].length-a[0].length)[0]
+  const start=offset+part.index
+  const word=part[0]
+  const {prefix,answer}=splitLetters(word)
+  const html=esc(sentence.slice(0,start))+
+    `<span class="fragment">${prefix}<u>${'_'.repeat(answer.length)}</u></span>`+
+    esc(sentence.slice(start+word.length))
+  return {html,prefix,answer,word,term,sentence}
+}
 function gap(w){
-  if(w.en.length<2||!/^[a-z]+(?: [a-z]+)*$/i.test(w.en))return
+  if(!/^[a-z]+(?: [a-z]+)*$/i.test(w.en))return
   const re=new RegExp('\\b'+w.en+'\\b','ig')
-  const matches=w.sentence.match(re)
-  if(matches?.length!==1)return
-  const word=matches[0]
-  const part=word.split(' ').sort((a,b)=>b.length-a.length)[0]
-  const half=Math.ceil(part.length/2)
-  const blank=part.slice(0,half)+'_'.repeat(part.length-half)
-  return {text:w.sentence.replace(re,word.replace(part,blank)),answer:part.slice(half)}
+  const hits=Array.from(w.sentence.matchAll(re))
+  if(hits.length!==1)return
+  return completion(w.sentence,hits[0][0],hits[0].index)
+}
+function formGap(f){
+  if(!f||f.example.split('___').length!==2)return
+  return completion(f.example.replace('___',f.word),f.word,f.example.indexOf('___'))
+}
+function fitsGap(g,answer){
+  const value=norm(answer)
+  return [g.answer,g.word,g.term].some(x=>norm(x)===value)
 }
 function shuffle(arr){
   for(let i=arr.length-1;i>0;i--){
@@ -214,13 +236,14 @@ function practice(items,mode,size,priority,sample,pool){
     const field=m===2?'zh':'en', target=m===0?g.answer:m===6?f.word:w[field]
     const choices=shuffle([...new Set(pool.filter(x=>x.zh!==w.zh).map(x=>x[field]))]).slice(0,3)
     const pick=(m===2||m===3)&&choices.length>0
-    const prompt=m===6?f.example:[g?.text,w.zh,w.en,w.zh,'听发音，写出完整单词'][m]
+    const fill=m===6?formGap(f):m===0?g:null
+    const prompt=[null,w.zh,w.en,w.zh,'听发音，写出完整单词'][m]
     main.innerHTML=`<section class="quiz"><div class="row"><small>${sample?'示例 · ':''}${modes[m]}</small><button id="quit">退出</button></div>
-    <h2 class="${m===0||m===6?'sentence':'focusWord'}">${esc(prompt).replace(/_{1,}/g,x=>'<u>'+x+'</u>')}</h2>
+    <h2 class="${m===0||m===6?'sentence':'focusWord'}">${fill?fill.html:esc(prompt)}</h2>
     ${m===2?'<button id="listen">▷ 听读音</button>':''}
     ${m===6?`<p>提示词　<b>${esc(w.en)}</b> · ${esc(w.zh)}　→　${esc(f.meaning.split(' · ')[0].split(' ')[0])}</p>`:''}
     ${m===4?'<button id="audio">▷ 播放发音</button><p id="hint"></p>':''}
-    <form class="${pick?'answers':''}">${pick?shuffle([...choices,target]).map((c,i)=>`<button type="button" class="choice" data-key="${i+1}">${esc(c)}</button>`).join(''):`<input id="answer" autocomplete="off" spellcheck="false" placeholder="${m===0?'只填缺失字母':m===2?'输入词库中的中文释义':'输入完整英文'}"><button class="primary">提交</button>`} <button type="button" id="pass">不会，查看答案</button></form><div id="result"></div></section>`
+    <form class="${pick?'answers':''}">${pick?shuffle([...choices,target]).map((c,i)=>`<button type="button" class="choice" data-key="${i+1}">${esc(c)}</button>`).join(''):`<input id="answer" autocomplete="off" spellcheck="false" placeholder="${fill?'补上 '+fill.prefix+' 后的 '+fill.answer.length+' 个字母':m===2?'输入词库中的中文释义':'输入完整英文'}"><button class="primary">提交</button>`} <button type="button" id="pass">不会，查看答案</button></form><div id="result"></div></section>`
     $('#quit').onclick=()=>go(1)
     if($('#listen'))$('#listen').onclick=()=>speak(w.en)
     if(m===4){
@@ -235,16 +258,13 @@ function practice(items,mode,size,priority,sample,pool){
       $('#audio').click()
     }
     function grade(answer){
-      const ok=norm(answer)===norm(target)||(m===6&&variants[target]?.includes(norm(answer)))||(m===2&&!pick&&answer.trim()&&target.split(/[，、；]/).some(s=>norm(s)===norm(answer)))
+      const ok=(fill?fitsGap(fill,answer):norm(answer)===norm(target))||(m===6&&variants[target]?.includes(norm(answer)))||(m===2&&!pick&&answer.trim()&&target.split(/[，、；]/).some(s=>norm(s)===norm(answer)))
       remember(w,m,ok?2:0,sample,target)
       if(!ok)missed.push(w)
       $('form').remove()
-      if(m===0||m===6){
-        const full=m===6?f.example.replace('___',target):w.sentence
-        $('.sentence').textContent=full
-      }
+      if(fill)$('.sentence').textContent=fill.sentence
       const typed=norm(answer),expected=norm(target)
-      const correction=!ok&&answer?`<p>你的答案　<del>${esc(answer)}</del></p><p>正确答案　<strong>${Array.from(expected).map((c,i)=>typed[i]===c?esc(c):'<mark>'+esc(c)+'</mark>').join('')}</strong></p>`:''
+      const correction=fill?`<p>完整答案　<strong>${esc(fill.term)}</strong>　缺失字母　<mark>${esc(fill.answer)}</mark></p>${!ok&&answer?'<p>你的答案　<del>'+esc(answer)+'</del></p>':''}`:!ok&&answer?`<p>你的答案　<del>${esc(answer)}</del></p><p>正确答案　<strong>${Array.from(expected).map((c,i)=>typed[i]===c?esc(c):'<mark>'+esc(c)+'</mark>').join('')}</strong></p>`:''
       $('#result').className=ok?'correct':'mistake'
       $('#result').innerHTML=`${correction}<h3>${ok?'答对了':'再记一次'} · ${esc(w.en)}　${esc(w.zh)}</h3><p>${esc(w.sentence)}</p> ${phraseView(w)}${familyView(w)}${contextHtml(w)}<button class="primary" id="next">${index+1===total?'查看结果':'下一题 →'}</button>`
       $('#result').insertAdjacentHTML('afterbegin','<button id="pronounce">▷ 听读音</button>')
@@ -316,10 +336,11 @@ function passage(){
       let n=0
       return (word,pos)=>{
         if(/[&<>]/.test(word))return esc(word)
-        if(start<0||pos<=start||++n%2||answers.length>=10||word.length<2)return word
-        const half=Math.ceil(word.length/2)
-        answers.push(word.slice(half))
-        return `<span class="blank">${word.slice(0,half)}<input aria-label="第 ${answers.length} 空" size="${word.length-half}" maxlength="${word.length-half}" autocomplete="off" spellcheck="false" placeholder="${'_'.repeat(word.length-half)}"></span>`
+        if(start<0||pos<=start||answers.length>=10)return word
+        if(++n%2||word.length<2)return word
+        const {prefix,answer}=splitLetters(word)
+        answers.push({word,prefix,answer})
+        return `<span class="blank">${prefix}<input aria-label="第 ${answers.length} 空，补上 ${prefix} 后的字母" size="${answer.length}" autocomplete="off" spellcheck="false" placeholder="${'_'.repeat(answer.length)}"></span>`
       }
     })())
     if(!answers.length)return $('#error').textContent='请填写至少两句英文，用英文句号和空格分隔。'
@@ -330,10 +351,11 @@ function passage(){
     $('form').onsubmit=e=>{
       e.preventDefault()
       main.querySelectorAll('.blank input').forEach((input,i)=>{
-        const ok=norm(input.value)===norm(answers[i])
-        input.disabled=true
-        input.className=ok?'right':'wrong'
-        if(!ok)input.after(' → '+answers[i])
+        const {word,prefix,answer}=answers[i]
+        const ok=[answer,word].some(x=>norm(input.value)===norm(x))
+        const blank=input.parentElement
+        blank.innerHTML=esc(prefix)+'<b class="'+(ok?'right':'wrong')+'">'+esc(answer)+'</b>'
+        if(!ok)blank.after('（你的答案 '+(input.value.trim()||'未填')+'）')
       })
       $('form button').remove()
       $('#result').innerHTML=`<h2>参考原文</h2><p>${esc(source)}</p><button id="again">再练一篇</button>`

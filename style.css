@@ -124,3 +124,10 @@ mark{background:#62472a;color:#ffda95;border-radius:3px}
 .quiz .phrases{justify-content:center}
 #list article{align-items:flex-start}
 #list article>button{padding:6px 12px;font-size:13px}
+
+.quiz .fragment,.quiz .blank{display:inline-block;white-space:nowrap;overflow-wrap:normal;font:inherit;color:inherit}
+.quiz .fragment{font-family:ui-monospace,monospace;font-weight:600}
+.quiz .fragment u{color:var(--primary);letter-spacing:0}
+.quiz .blank input{font-family:ui-monospace,monospace;vertical-align:baseline}
+.quiz .blank b{border-radius:4px}
+@media(max-width:480px){.quiz .fragment,.quiz .blank{font-size:min(1em,4.5vw)}#answer{font-size:17px;letter-spacing:0}}
