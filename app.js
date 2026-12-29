@@ -134,7 +134,91 @@ function splitLetters(word){
   const half=Math.ceil(word.length/2)
   return {prefix:word.slice(0,half),answer:word.slice(half)}
 }
-function completion(sentence,term,offset){
+function inlineBlank({prefix,answer},i){
+  return `<span class="blank">${esc(prefix)}<span class="slots"><span aria-hidden="true">${'<span></span>'.repeat(answer.length)}</span><input aria-label="第 ${i+1} 空，补上 ${prefix} 后的 ${answer.length} 个字母" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" inputmode="text"></span></span>`
+}
+function connectBlanks(form,gaps){
+  const inputs=Array.from(form.querySelectorAll('.blank input'))
+  inputs.forEach((input,i)=>{
+    const g=gaps[i],limit=g.answer.length
+    const next=inputs[i+1]
+    input.enterKeyHint=next?'next':'done'
+    function apply(e){
+      if(e.isComposing)return
+      const raw=input.value
+      let letters=raw.replace(/[^a-z]/ig,'')
+      if(raw.length>limit&&fitsGap(g,raw))letters=g.answer
+      const value=letters.slice(0,limit)
+      if(raw!==value){
+        const pos=raw.slice(0,input.selectionStart).replace(/[^a-z]/ig,'').length
+        input.value=value
+        input.setSelectionRange(pos,pos)
+      }
+      if(value.length===limit&&next&&input.selectionStart===limit&&!e.inputType?.startsWith('delete')){
+        next.focus()
+        next.select()
+      }
+    }
+    input.oninput=apply
+    input.oncompositionend=apply
+    input.onkeydown=e=>{
+      if(e.isComposing)return
+      if(e.key==='Enter'&&next){
+        e.preventDefault()
+        next.focus()
+        next.select()
+      }else if(e.key==='Backspace'&&!input.value&&i){
+        e.preventDefault()
+        const prev=inputs[i-1]
+        prev.focus()
+        prev.setSelectionRange(Math.max(0,prev.value.length-1),prev.value.length)
+      }
+    }
+  })
+  inputs[0]?.focus()
+  return inputs
+}
+function showSolution(input,g,ok){
+  const blank=input.closest('.blank')
+  const value=input.value
+  blank.innerHTML=esc(g.prefix)+'<b class="'+(ok?'right':'wrong')+'">'+esc(g.answer)+'</b>'
+  if(!ok)blank.after('（你的答案 '+(value||'未填')+'）')
+}
+function clozeRound(items,m,sample,done){
+  const forms=items.map(w=>m===6?nextForm(w):null)
+  const gaps=items.map((w,i)=>m===6?formGap(forms[i],i):gap(w,i))
+  main.innerHTML=`<section class="quiz cloze"><div class="row"><small>${sample?'示例 · ':''}${modes[m]}</small><button id="quit">退出</button></div>
+  <p>每条短线填一个字母，填满自动跳到下一空。</p>
+  <form>${items.map((w,i)=>`<div class="exercise">
+    ${m===6?`<span>提示词　<b>${esc(w.en)}</b> · ${esc(w.zh)}　→　${esc(forms[i].meaning.split(' · ')[0].split(' ')[0])}</span>`:''}
+    <div class="sentence">${gaps[i].html}</div></div>`).join('')}
+    <button class="primary">核对答案</button></form></section>`
+  $('#quit').onclick=()=>go(1)
+  const form=main.querySelector('form')
+  const inputs=connectBlanks(form,gaps)
+  form.onsubmit=e=>{
+    e.preventDefault()
+    form.onsubmit=null
+    const wrong=[]
+    const blocks=main.querySelectorAll('.exercise')
+    items.forEach((w,i)=>{
+      const g=gaps[i],input=inputs[i]
+      const ok=fitsGap(g,input.value)
+      if(!ok)wrong.push(w)
+      remember(w,m,ok?2:0,sample,m===6?forms[i].word:g.answer)
+      showSolution(input,g,ok)
+      blocks[i].insertAdjacentHTML('beforeend',`<details><summary>${ok?'✓':'再记一次'}　${esc(g.term)} · 补入 ${esc(g.answer)}</summary>
+        <p>${esc(w.en)}　${esc(w.zh)}</p><button type="button" class="sound">▷ 听读音</button>
+        ${phraseView(w)}${familyView(w)}${contextHtml(w)}</details>`)
+      blocks[i].querySelector('.sound').onclick=()=>speak(g.term)
+    })
+    form.querySelector('button.primary').remove()
+    form.insertAdjacentHTML('afterend','<button class="primary" id="next">继续 →</button>')
+    $('#next').onclick=()=>done(wrong)
+    window.scrollTo(0,0)
+  }
+}
+function completion(sentence,term,offset,i=0){
   const parts=Array.from(term.matchAll(/[a-z]{2,}/ig))
   if(!parts.length||offset<0)return
   const part=parts.sort((a,b)=>b[0].length-a[0].length)[0]
@@ -142,24 +226,24 @@ function completion(sentence,term,offset){
   const word=part[0]
   const {prefix,answer}=splitLetters(word)
   const html=esc(sentence.slice(0,start))+
-    `<span class="fragment">${prefix}<u>${'_'.repeat(answer.length)}</u></span>`+
+    inlineBlank({prefix,answer},i)+
     esc(sentence.slice(start+word.length))
   return {html,prefix,answer,word,term,sentence}
 }
-function gap(w){
+function gap(w,i=0){
   if(!/^[a-z]+(?: [a-z]+)*$/i.test(w.en))return
   const re=new RegExp('\\b'+w.en+'\\b','ig')
   const hits=Array.from(w.sentence.matchAll(re))
   if(hits.length!==1)return
-  return completion(w.sentence,hits[0][0],hits[0].index)
+  return completion(w.sentence,hits[0][0],hits[0].index,i)
 }
-function formGap(f){
+function formGap(f,i=0){
   if(!f||f.example.split('___').length!==2)return
-  return completion(f.example.replace('___',f.word),f.word,f.example.indexOf('___'))
+  return completion(f.example.replace('___',f.word),f.word,f.example.indexOf('___'),i)
 }
 function fitsGap(g,answer){
   const value=norm(answer)
-  return [g.answer,g.word,g.term].some(x=>norm(x)===value)
+  return [g.answer,g.word,g.term||g.word].some(x=>norm(x)===value)
 }
 function shuffle(arr){
   for(let i=arr.length-1;i>0;i--){
@@ -209,6 +293,14 @@ function practice(items,mode,size,priority,sample,pool){
       else m=rotation[(Math.max(0,rotation.indexOf(last.mode))+1)%rotation.length]
     }
     const advance=()=>{index++;next()}
+    if(m===0||m===6){
+      const batch=mode===-1?[w]:queue
+      return clozeRound(batch,m,sample,wrong=>{
+        missed.push(...wrong)
+        index+=batch.length
+        next()
+      })
+    }
     if(m===5){
       main.innerHTML=`<section class="quiz flash"><div class="row"><small>语境闪卡</small><button id="quit">退出</button></div>
         <h2>${esc(w.en)}</h2><button id="listen">▷ 听读音</button>
@@ -233,17 +325,15 @@ function practice(items,mode,size,priority,sample,pool){
       $('#flip').focus()
       return
     }
-    const field=m===2?'zh':'en', target=m===0?g.answer:m===6?f.word:w[field]
+    const field=m===2?'zh':'en', target=w[field]
     const choices=shuffle([...new Set(pool.filter(x=>x.zh!==w.zh).map(x=>x[field]))]).slice(0,3)
     const pick=(m===2||m===3)&&choices.length>0
-    const fill=m===6?formGap(f):m===0?g:null
     const prompt=[null,w.zh,w.en,w.zh,'听发音，写出完整单词'][m]
     main.innerHTML=`<section class="quiz"><div class="row"><small>${sample?'示例 · ':''}${modes[m]}</small><button id="quit">退出</button></div>
-    <h2 class="${m===0||m===6?'sentence':'focusWord'}">${fill?fill.html:esc(prompt)}</h2>
+    <h2 class="focusWord">${esc(prompt)}</h2>
     ${m===2?'<button id="listen">▷ 听读音</button>':''}
-    ${m===6?`<p>提示词　<b>${esc(w.en)}</b> · ${esc(w.zh)}　→　${esc(f.meaning.split(' · ')[0].split(' ')[0])}</p>`:''}
     ${m===4?'<button id="audio">▷ 播放发音</button><p id="hint"></p>':''}
-    <form class="${pick?'answers':''}">${pick?shuffle([...choices,target]).map((c,i)=>`<button type="button" class="choice" data-key="${i+1}">${esc(c)}</button>`).join(''):`<input id="answer" autocomplete="off" spellcheck="false" placeholder="${fill?'补上 '+fill.prefix+' 后的 '+fill.answer.length+' 个字母':m===2?'输入词库中的中文释义':'输入完整英文'}"><button class="primary">提交</button>`} <button type="button" id="pass">不会，查看答案</button></form><div id="result"></div></section>`
+    <form class="${pick?'answers':''}">${pick?shuffle([...choices,target]).map((c,i)=>`<button type="button" class="choice" data-key="${i+1}">${esc(c)}</button>`).join(''):`<input id="answer" autocomplete="off" spellcheck="false" placeholder="${m===2?'输入词库中的中文释义':'输入完整英文'}"><button class="primary">提交</button>`} <button type="button" id="pass">不会，查看答案</button></form><div id="result"></div></section>`
     $('#quit').onclick=()=>go(1)
     if($('#listen'))$('#listen').onclick=()=>speak(w.en)
     if(m===4){
@@ -258,20 +348,19 @@ function practice(items,mode,size,priority,sample,pool){
       $('#audio').click()
     }
     function grade(answer){
-      const ok=(fill?fitsGap(fill,answer):norm(answer)===norm(target))||(m===6&&variants[target]?.includes(norm(answer)))||(m===2&&!pick&&answer.trim()&&target.split(/[，、；]/).some(s=>norm(s)===norm(answer)))
+      const ok=norm(answer)===norm(target)||(m===2&&!pick&&answer.trim()&&target.split(/[，、；]/).some(s=>norm(s)===norm(answer)))
       remember(w,m,ok?2:0,sample,target)
       if(!ok)missed.push(w)
       $('form').remove()
-      if(fill)$('.sentence').textContent=fill.sentence
       const typed=norm(answer),expected=norm(target)
-      const correction=fill?`<p>完整答案　<strong>${esc(fill.term)}</strong>　缺失字母　<mark>${esc(fill.answer)}</mark></p>${!ok&&answer?'<p>你的答案　<del>'+esc(answer)+'</del></p>':''}`:!ok&&answer?`<p>你的答案　<del>${esc(answer)}</del></p><p>正确答案　<strong>${Array.from(expected).map((c,i)=>typed[i]===c?esc(c):'<mark>'+esc(c)+'</mark>').join('')}</strong></p>`:''
+      const correction=!ok&&answer?`<p>你的答案　<del>${esc(answer)}</del></p><p>正确答案　<strong>${Array.from(expected).map((c,i)=>typed[i]===c?esc(c):'<mark>'+esc(c)+'</mark>').join('')}</strong></p>`:''
       $('#result').className=ok?'correct':'mistake'
       $('#result').innerHTML=`${correction}<h3>${ok?'答对了':'再记一次'} · ${esc(w.en)}　${esc(w.zh)}</h3><p>${esc(w.sentence)}</p> ${phraseView(w)}${familyView(w)}${contextHtml(w)}<button class="primary" id="next">${index+1===total?'查看结果':'下一题 →'}</button>`
       $('#result').insertAdjacentHTML('afterbegin','<button id="pronounce">▷ 听读音</button>')
-      $('#pronounce').onclick=()=>speak(m===6?target:w.en)
+      $('#pronounce').onclick=()=>speak(w.en)
       $('#next').onclick=advance
       if(!ok){
-        const spelling=m===6?target:w.en
+        const spelling=w.en
         $('#next').insertAdjacentHTML('beforebegin','<form id="rewrite"><label>再拼一次 · 不重复计分<input autocomplete="off" spellcheck="false" id="retryWord"></label><button>核对拼写</button><p role="status" id="retryMsg"></p></form>')
         $('#rewrite').onsubmit=e=>{
           e.preventDefault()
@@ -340,7 +429,7 @@ function passage(){
         if(++n%2||word.length<2)return word
         const {prefix,answer}=splitLetters(word)
         answers.push({word,prefix,answer})
-        return `<span class="blank">${prefix}<input aria-label="第 ${answers.length} 空，补上 ${prefix} 后的字母" size="${answer.length}" autocomplete="off" spellcheck="false" placeholder="${'_'.repeat(answer.length)}"></span>`
+        return inlineBlank(answers.at(-1),answers.length-1)
       }
     })())
     if(!answers.length)return $('#error').textContent='请填写至少两句英文，用英文句号和空格分隔。'
@@ -348,19 +437,19 @@ function passage(){
     dialog.close()
     main.innerHTML=`<section class="quiz"><div class="row"><small>段落补全 · ${answers.length} 空</small><button id="quit">退出</button></div><form><div class="passage">${html}</div><button class="primary">核对答案</button></form><div id="result"></div></section>`
     $('#quit').onclick=()=>go(1)
-    $('form').onsubmit=e=>{
+    const form=main.querySelector('form')
+    const inputs=connectBlanks(form,answers)
+    form.onsubmit=e=>{
       e.preventDefault()
-      main.querySelectorAll('.blank input').forEach((input,i)=>{
-        const {word,prefix,answer}=answers[i]
-        const ok=[answer,word].some(x=>norm(input.value)===norm(x))
-        const blank=input.parentElement
-        blank.innerHTML=esc(prefix)+'<b class="'+(ok?'right':'wrong')+'">'+esc(answer)+'</b>'
-        if(!ok)blank.after('（你的答案 '+(input.value.trim()||'未填')+'）')
+      form.onsubmit=null
+      inputs.forEach((input,i)=>{
+        const g=answers[i]
+        showSolution(input,g,fitsGap({...g,term:g.word},input.value))
       })
       $('form button').remove()
       $('#result').innerHTML=`<h2>参考原文</h2><p>${esc(source)}</p><button id="again">再练一篇</button>`
       $('#again').onclick=passage
     }
-    $('.blank input').focus()
+
   }
 }
