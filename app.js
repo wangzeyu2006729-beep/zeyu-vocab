@@ -1,5 +1,5 @@
 const main=$('main'), dialog=$('dialog')
-const pages=['我的单词','单词复习'], modes=['语境补全','看中文拼写','英译中','中译英','听写','语境闪卡','词形运用']
+const pages=['我的单词','单词复习'], modes=['语境补全','看中文拼写','英译中','中译英','听写','语境闪卡','词形运用','搭配补全']
 const demo=[
  ['abundant','丰富的，充足的','Water is abundant in tropical rainforests.'],
  ['deteriorate','恶化，变差','Without proper care, old paintings deteriorate over time.'],
@@ -35,7 +35,7 @@ function intervalText(level,rating){
   return !d?'10 分钟后':d<1?d*24+' 小时后':d+' 天后'
 }
 function remember(w,mode,rating,sample,target){
-  if(sample)return
+  if(sample){w.log.push({mode,ok:rating>0,target});return}
   update(db=>{
     const item=db.words.find(x=>norm(x.en)===norm(w.en))
     if(!item)return
@@ -87,9 +87,10 @@ function continuousPicker(words){
 }
 function review(){
   const personal=read().words.map(studyWord).filter(w=>w.zh)
-  const pool=personal.length?personal:demo
+  const pool=personal.length?personal:demo.map(w=>({...w,log:[]}))
   const formats=[
-    [-1,'混合复习','辨义、语境与拼写交替出现'],
+    [-1,'混合复习','一词两考，间隔换题型'],
+    [7,'搭配补全','根据中文提示补齐英文搭配'],
     [5,'语境闪卡','先回忆，再看例句和释义'],
     [6,'词形运用','派生词、时态、复数与搭配'],
     [0,'语境补全','补齐例句中缺失的字母'],
@@ -108,13 +109,14 @@ function review(){
   let mode=-1
   function configure(){
     const scope=$('#scope').selectedIndex
-    const eligible=pool.filter(w=>(mode!==6||formsFor(w).length)&&(mode!==0||gap(w))&&
+    const eligible=pool.filter(w=>(mode!==6||formsFor(w).length)&&(mode!==0||gap(w))&&(mode!==7||phraseGap(w))&&
       (scope===1?w.log.at(-1)?.ok===false:scope===2?!w.log.length:true))
     const unlimited=$('#size').value==='0'
     const n=unlimited?eligible.length:Math.min(eligible.length,Number($('#size').value))
     $('#format').textContent=formats.find(x=>x[0]===mode)[1]
     $('#availability').textContent=mode===6?(n?'根据词性和语境填写正确形式，答后查看用法。':'这个范围暂无已整理的同族词。'):mode===0?'仅选用目标词出现一次的例句。':!n?'当前范围没有可练的词。':personal.length?formats.find(x=>x[0]===mode)[2]+'。':'添加带释义的单词即可练习自己的词。'
     if(unlimited&&n)$('#availability').textContent='从当前范围的 '+n+' 个词中循环出题，近期常错词会多练几次。随时可退出。'
+    if(mode===-1&&n)$('#availability').textContent=(unlimited?'每组最多 5 词':n+' 词 · '+(2*n)+' 题')+'，每词换两种考法。'+(unlimited?'常错词会加练，可随时退出。':'')
     $('#start').textContent=unlimited&&n?'开始不限量练习 →':n?'开始练习 · '+n+' 词 →':'暂无可练单词'
     $('#start').disabled=!n||mode===4&&!window.speechSynthesis
     if(mode===4&&!window.speechSynthesis)$('#availability').textContent='浏览器不支持朗读，请选择其他题型。'
@@ -224,13 +226,24 @@ function showSolution(input,g,ok){
   blank.innerHTML=esc(g.prefix)+'<b class="'+(ok?'right':'wrong')+'">'+esc(g.answer)+'</b>'
   if(!ok)blank.after('（你的答案 '+(value||'未填')+'）')
 }
+function phraseGap(w,i=0){
+  const candidates=[]
+  for(const pair of (w.entry?.phrases||'').split('；')){
+    const [sentence,hint]=pair.split(/ (?=[一-龥…])/)
+    if(!hint)continue
+    const g=gap({en:w.en,sentence},i)
+    if(g)candidates.push({...g,hint})
+  }
+  if(candidates.length)return candidates[w.log.filter(l=>l.mode===7).length%candidates.length]
+}
 function clozeRound(items,m,sample,done,continuous){
   const forms=items.map(w=>m===6?nextForm(w):null)
-  const gaps=items.map((w,i)=>m===6?formGap(forms[i],i):gap(w,i))
+  const gaps=items.map((w,i)=>m===6?formGap(forms[i],i):m===7?phraseGap(w,i):gap(w,i))
   main.innerHTML=`<section class="quiz cloze"><div class="row"><small>${continuous?'不限量 · ':''}${sample?'示例 · ':''}${modes[m]}</small><button id="quit">退出</button></div>
   <p>每条短线填一个字母，填满自动跳到下一空。</p>
   <form>${items.map((w,i)=>`<div class="exercise">
     ${m===6?`<span>提示词　<b>${esc(w.en)}</b> · ${esc(w.zh)}　→　${esc(forms[i].meaning.split(' · ')[0].split(' ')[0])}</span>`:''}
+    ${m===7?`<span>搭配　${esc(gaps[i].hint)}</span>`:''}
     <div class="sentence">${gaps[i].html}</div></div>`).join('')}
     <button class="primary">核对答案</button></form></section>`
   $('#quit').onclick=()=>go(1)
@@ -304,6 +317,26 @@ document.addEventListener('keydown',e=>{
   const el=e.code==='Space'?$('#flip')||$('#next'):/^[1-4]$/.test(e.key)?main.querySelector(`[data-rate="${+e.key-1}"],[data-key="${e.key}"]`):null
   if(el&&!(e.code==='Space'&&e.target.matches('button')&&e.target!==el)){e.preventDefault();el.click()}
 })
+// Keep the same word objects so the second pass sees the first answer.
+function mixedBatch(words){
+  return words.concat(words)
+}
+function mixedMode(w,position){
+  const rotation=[2]
+  if(gap(w))rotation.push(0)
+  rotation.push(3)
+  if(phraseGap(w))rotation.push(7)
+  rotation.push(1)
+  if(nextForm(w))rotation.push(6)
+  rotation.push(5)
+  if(window.speechSynthesis)rotation.push(4)
+  // Prefer the least recently practiced format, even after a mistake.
+  const history=w.log.map(l=>l.mode)
+  const last=rotation.indexOf(history.at(-1))
+  const start=last<0?position%rotation.length:(last+1)%rotation.length
+  const ordered=rotation.slice(start).concat(rotation.slice(0,start))
+  return ordered.reduce((best,m)=>history.lastIndexOf(m)<history.lastIndexOf(best)?m:best)
+}
 function practice(items,mode,size,priority,sample,pool){
   let queue=shuffle([...items])
   if(priority){
@@ -312,14 +345,14 @@ function practice(items,mode,size,priority,sample,pool){
   }
   const continuous=size===Infinity?continuousPicker(queue):null
   if(continuous)queue=[]
-  else queue.length=size
+  else queue=mode===-1?mixedBatch(queue.slice(0,size)):queue.slice(0,size)
   let index=0,missed=[],completed=0
   function next(){
     window.scrollTo(0,0)
     if(continuous&&index===queue.length){
       completed+=index
       index=0
-      queue=continuous(mode===0||mode===6?5:1)
+      queue=mode===-1?mixedBatch(continuous(5)):continuous([0,6,7].includes(mode)?5:1)
     }
     const w=queue[index]
     if(!w){
@@ -328,21 +361,12 @@ function practice(items,mode,size,priority,sample,pool){
       $('#back').onclick=()=>go(1)
       return
     }
-    const g=gap(w)
-    const f=nextForm(w)
-    const rotation=[2,3,...(g?[0]:[]),1,...(f?[6]:[]),...(window.speechSynthesis?[4]:[])]
-    const last=w.log.at(-1)
-    let m=mode
-    if(mode<0){
-      if(last?.ok===false)m=last.mode===6&&f?6:1
-      else if(!last)m=[5,2,g?0:1,f?6:3,1][(completed+index)%5]
-      else m=rotation[(Math.max(0,rotation.indexOf(last.mode))+1)%rotation.length]
-    }
+    const m=mode===-1?mixedMode(w,completed+index):mode
     const advance=()=>{index++;next()}
-    if(m===0||m===6){
+    if(m===0||m===6||m===7){
       const batch=mode===-1?[w]:queue
       return clozeRound(batch,m,sample,wrong=>{
-        if(!continuous)missed.push(...wrong)
+        if(!continuous)missed.push(...wrong.filter(x=>!missed.includes(x)))
         index+=batch.length
         next()
       },continuous)
@@ -364,7 +388,7 @@ function practice(items,mode,size,priority,sample,pool){
         main.querySelectorAll('[data-rate]').forEach(b=>b.onclick=()=>{
           const r=Number(b.dataset.rate)
           remember(w,m,r,sample)
-          if(!continuous&&!r)missed.push(w)
+          if(!continuous&&!r&&!missed.includes(w))missed.push(w)
           advance()
         })
       }
@@ -396,12 +420,12 @@ function practice(items,mode,size,priority,sample,pool){
     function grade(answer){
       const ok=norm(answer)===norm(target)||(m===2&&!pick&&answer.trim()&&target.split(/[，、；]/).some(s=>norm(s)===norm(answer)))
       remember(w,m,ok?2:0,sample,target)
-      if(!continuous&&!ok)missed.push(w)
+      if(!continuous&&!ok&&!missed.includes(w))missed.push(w)
       $('form').remove()
       const typed=norm(answer),expected=norm(target)
       const correction=!ok&&answer?`<p>你的答案　<del>${esc(answer)}</del></p><p>正确答案　<strong>${Array.from(expected).map((c,i)=>typed[i]===c?esc(c):'<mark>'+esc(c)+'</mark>').join('')}</strong></p>`:''
       $('#result').className=ok?'correct':'mistake'
-      $('#result').innerHTML=`${correction}<h3>${ok?'答对了':'再记一次'} · ${esc(w.en)}　${esc(w.zh)}</h3><p>${esc(w.sentence)}</p> ${phraseView(w)}${familyView(w)}${contextHtml(w)}<button class="primary" id="next">${index+1===size?'查看结果':'下一题 →'}</button>`
+      $('#result').innerHTML=`${correction}<h3>${ok?'答对了':'再记一次'} · ${esc(w.en)}　${esc(w.zh)}</h3><p>${esc(w.sentence)}</p> ${phraseView(w)}${familyView(w)}${contextHtml(w)}<button class="primary" id="next">${!continuous&&index+1===queue.length?'查看结果':'下一题 →'}</button>`
       $('#result').insertAdjacentHTML('afterbegin','<button id="pronounce">▷ 听读音</button>')
       $('#pronounce').onclick=()=>speak(w.en)
       $('#next').onclick=advance

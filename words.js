@@ -1953,7 +1953,7 @@ for(const [en,entry,family,extra] of [
   {
    "pos": "动词短语",
    "zh": "重视，强调",
-   "phrases": "place great emphasis on 高度重视；put emphasis on 强调",
+   "phrases": "place emphasis on safety 重视安全；place great emphasis on 高度重视；put emphasis on 强调",
    "sentence": "The courses place emphasis on independent research."
   },
   {
@@ -2985,7 +2985,7 @@ for(const [en,entry,family,extra] of [
   {
    "pos": "n.",
    "zh": "工蜂",
-   "phrases": "worker bees 工蜂群体；a colony of bees 蜂群",
+   "phrases": "a female worker bee 一只雌性工蜂；worker bees 工蜂群体；a colony of bees 蜂群",
    "sentence": "A worker bee may spend hours gathering food."
   },
   {
