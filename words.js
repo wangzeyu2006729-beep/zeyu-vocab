@@ -2141,7 +2141,7 @@ for(const [en,entry,family,extra] of [
    "word": "pulled off",
    "meaning": "过去式 · 成功完成",
    "example": "Despite the short notice, the students ___ a successful concert.",
-   "more": "pulling off 现在分词；代词作宾语时放在中间，如 pull it off。",
+   "more": "pulled off 是过去式和过去分词。They pulled it off. 他们成功做到了。She pulled off her gloves. 她脱下了手套。代词放在中间，如 pull it off。",
    "relation": "词组"
   },
   null
@@ -2160,6 +2160,24 @@ for(const [en,entry,family,extra] of [
    "meaning": "adv. 迅速地",
    "example": "The population grew ___ after the introduction of farming.",
    "more": "rapidity n. 迅速；rapids n. 急流",
+   "relation": "同族词"
+  },
+  null
+ ],
+ [
+  "recruit",
+  {
+   "pos": "v. / n.",
+   "zh": "招募，招聘，吸收新成员；新兵，新成员",
+   "phrases": "recruit volunteers 招募志愿者；recruit participants for a study 为研究招募参与者；a new recruit 新成员",
+   "sentence": "Researchers plan to recruit students to take part in a study of sleep habits."
+  },
+  {
+   "pos": "v. / n.",
+   "word": "recruitment",
+   "meaning": "名词 · 招募，招聘",
+   "example": "The research team began the ___ of volunteers in September.",
+   "more": "recruited 过去式和过去分词；recruiting 现在分词；recruiter n. 招聘人员；recruits n. 新成员（复数）。",
    "relation": "同族词"
   },
   null
