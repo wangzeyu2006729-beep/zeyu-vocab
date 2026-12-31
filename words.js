@@ -2309,6 +2309,24 @@ for(const [en,entry,family,extra] of [
   null
  ],
  [
+  "sophisticated",
+  {
+   "pos": "adj.",
+   "zh": "复杂精密的，先进的；老练的，有品位的",
+   "phrases": "sophisticated equipment 精密设备；a sophisticated technique 一种先进的技术；a sophisticated audience 阅历丰富的观众",
+   "sentence": "Researchers use sophisticated instruments to detect tiny changes in atmospheric pressure."
+  },
+  {
+   "pos": "adj.",
+   "word": "sophistication",
+   "meaning": "名词 · 精密程度，老练",
+   "example": "The design of the ancient irrigation system reveals a high degree of technical ___.",
+   "more": "more sophisticated 更先进的；unsophisticated adj. 简单的，不谙世故的。形容设备时强调技术精密，形容人时强调阅历或品位。",
+   "relation": "同族词"
+  },
+  null
+ ],
+ [
   "squirrel",
   {
    "pos": "n.",
