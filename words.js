@@ -629,6 +629,24 @@ for(const [en,entry,family,extra] of [
   null
  ],
  [
+  "contemporary",
+  {
+   "pos": "adj. / n.",
+   "zh": "当代的，现代的；同时期的；同代人",
+   "phrases": "contemporary art 当代艺术；be contemporary with 与…处于同一时期；a contemporary of Mozart 莫扎特的同代人",
+   "sentence": "Historians rely on contemporary accounts to understand how people reacted to the eruption."
+  },
+  {
+   "pos": "adj. / n.",
+   "word": "contemporaries",
+   "meaning": "复数 · 同时代的人",
+   "example": "Unlike many of her ___, the painter preferred to work outdoors.",
+   "more": "作名词时，复数把 y 变为 ies。历史语境中的 contemporary accounts 指事件发生时的记述。相关词 contemporaneous adj. 同时期的。",
+   "relation": "词形变化"
+  },
+  null
+ ],
+ [
   "cottage",
   {
    "pos": "n.",
