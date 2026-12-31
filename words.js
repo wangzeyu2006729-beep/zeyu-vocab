@@ -629,6 +629,24 @@ for(const [en,entry,family,extra] of [
   null
  ],
  [
+  "contemporaneous",
+  {
+   "pos": "adj.",
+   "zh": "同时发生的，同一时期存在的（较正式）",
+   "phrases": "be contemporaneous with 与…发生在同一时期；contemporaneous records 事件发生时的记录",
+   "sentence": "The pottery found in the two villages suggests that the settlements were contemporaneous."
+  },
+  {
+   "pos": "adj.",
+   "word": "contemporaneously",
+   "meaning": "副词 · 同期，同时",
+   "example": "The two settlements developed ___ on opposite sides of the river.",
+   "more": "contemporaneous 强调时间重合，不要求发生在同一瞬间。副词形式在词尾加 ly。",
+   "relation": "同族词"
+  },
+  null
+ ],
+ [
   "contemporary",
   {
    "pos": "adj. / n.",
@@ -3081,12 +3099,17 @@ function studyWord(w){
   const custom=w.zh&&w.zh!==entry.zh
   return {...w,zh:custom?w.zh:entry.zh,sentence:w.sentence||entry.sentence||'',entry}
 }
+const usageContrast=new Map([
+  ['contemporary','contemporary art 指当代艺术，a contemporary of Mozart 指莫扎特的同代人。表示“同时期的”时，也可以用较正式的 contemporaneous。'],
+  ['contemporaneous','contemporaneous 强调时间重合，如两座古村落在同一时期存在。表示“当代的”或用名词表示“同代人”时，用 contemporary。']
+])
 function phraseView(w){
   if(!w.entry)return ''
+  const contrast=usageContrast.get(norm(w.en))
   return '<div class="phrases">'+w.entry.phrases.split('；').map(pair=>{
     const [en,zh]=pair.split(/ (?=[一-龥…])/)
     return '<div><b>'+esc(en)+'</b> '+esc(zh)+'</div>'
-  }).join('')+'</div>'
+  }).join('')+'</div>'+(contrast?'<p><b>易混词辨析</b>　'+esc(contrast)+'</p>':'')
 }
 function wordRow(raw,i){
   const w=studyWord(raw),entry=w.entry
