@@ -47,6 +47,44 @@ function remember(w,mode,rating,sample,target){
     Object.assign(w,{level:item.level,due:item.due,log:item.log})
   })
 }
+function errorSummary(w){
+  const count=w.log.filter(x=>!x.ok).length
+  return '练习 '+w.log.length+' 次 · 答错 '+count+' 次 · 错误率 '+Math.round(100*count/w.log.length)+'%'
+}
+// Alternate full coverage with extra reviews. Keep only one position per word.
+function continuousPicker(words){
+  const lastSeen=new Map()
+  const spacing=Math.min(4,Math.ceil(words.length/2))
+  let turn=0
+  return batchSize=>{
+    const batch=[]
+    while(batch.length<Math.min(batchSize,words.length)){
+      const candidates=words.filter(w=>!batch.includes(w))
+      const ready=candidates.filter(w=>turn-(lastSeen.get(w)??-Infinity)>=spacing)
+      const available=ready.length?ready:candidates
+      let pick=available[0],best=0
+      if(turn%2===1){
+        for(const w of available){
+          const recent=w.log.slice(-10)
+          const errors=recent.filter(l=>!l.ok).length
+          if(!errors)continue
+          const weight=errors/(recent.length+2)+(recent.at(-1).ok?0:1)
+          const wait=lastSeen.has(w)?turn-lastSeen.get(w):spacing
+          const score=weight*wait
+          if(score>best){pick=w;best=score}
+        }
+      }
+      if(!best){
+        for(const w of available){
+          if((lastSeen.get(w)??-1)<(lastSeen.get(pick)??-1))pick=w
+        }
+      }
+      lastSeen.set(pick,turn++)
+      batch.push(pick)
+    }
+    return batch
+  }
+}
 function review(){
   const personal=read().words.map(studyWord).filter(w=>w.zh)
   const pool=personal.length?personal:demo
@@ -64,7 +102,7 @@ function review(){
     <section class="scene"><small>${personal.length?'我的词库':'示例词 · 不保存记录'}</small><h2 id="format"></h2>
     <p id="availability" role="status"></p><button class="primary" id="start"></button></section>
     <div class="preferences"><h2>练习方式</h2><select aria-label="选词范围" id="scope">${options(['到期优先','最近答错','还没练过','全部随机'])}</select>
-    <select aria-label="每轮词数" id="size">${[5,10,20,30].map(n=>`<option value="${n}" ${n===10?'selected':''}>每轮 ${n} 词</option>`).join('')}</select></div>
+    <select aria-label="每轮词数" id="size"><option value="0">不限量</option>${[5,10,20,30].map(n=>`<option value="${n}">每轮 ${n} 词</option>`).join('')}</select></div>
     <div class="formats">${formats.map(([id,title,desc])=>`<button data-mode="${id}" aria-pressed="${id===-1}"><b>${title}</b><span>${desc}</span></button>`).join('')}</div>`
   $('#paragraph').onclick=passage
   let mode=-1
@@ -72,13 +110,15 @@ function review(){
     const scope=$('#scope').selectedIndex
     const eligible=pool.filter(w=>(mode!==6||formsFor(w).length)&&(mode!==0||gap(w))&&
       (scope===1?w.log.at(-1)?.ok===false:scope===2?!w.log.length:true))
-    const n=Math.min(eligible.length,Number($('#size').value))
+    const unlimited=$('#size').value==='0'
+    const n=unlimited?eligible.length:Math.min(eligible.length,Number($('#size').value))
     $('#format').textContent=formats.find(x=>x[0]===mode)[1]
     $('#availability').textContent=mode===6?(n?'根据词性和语境填写正确形式，答后查看用法。':'这个范围暂无已整理的同族词。'):mode===0?'仅选用目标词出现一次的例句。':!n?'当前范围没有可练的词。':personal.length?formats.find(x=>x[0]===mode)[2]+'。':'添加带释义的单词即可练习自己的词。'
-    $('#start').textContent=n?'开始练习 · '+n+' 词 →':'暂无可练单词'
+    if(unlimited&&n)$('#availability').textContent='从当前范围的 '+n+' 个词中循环出题，近期常错词会多练几次。随时可退出。'
+    $('#start').textContent=unlimited&&n?'开始不限量练习 →':n?'开始练习 · '+n+' 词 →':'暂无可练单词'
     $('#start').disabled=!n||mode===4&&!window.speechSynthesis
     if(mode===4&&!window.speechSynthesis)$('#availability').textContent='浏览器不支持朗读，请选择其他题型。'
-    $('#start').onclick=()=>practice(eligible,mode,n,scope===0,!personal.length,pool)
+    $('#start').onclick=()=>practice(eligible,mode,unlimited?Infinity:n,scope===0,!personal.length,pool)
   }
   const buttons=main.querySelectorAll('[data-mode]')
   buttons.forEach(b=>b.onclick=()=>{
@@ -184,10 +224,10 @@ function showSolution(input,g,ok){
   blank.innerHTML=esc(g.prefix)+'<b class="'+(ok?'right':'wrong')+'">'+esc(g.answer)+'</b>'
   if(!ok)blank.after('（你的答案 '+(value||'未填')+'）')
 }
-function clozeRound(items,m,sample,done){
+function clozeRound(items,m,sample,done,continuous){
   const forms=items.map(w=>m===6?nextForm(w):null)
   const gaps=items.map((w,i)=>m===6?formGap(forms[i],i):gap(w,i))
-  main.innerHTML=`<section class="quiz cloze"><div class="row"><small>${sample?'示例 · ':''}${modes[m]}</small><button id="quit">退出</button></div>
+  main.innerHTML=`<section class="quiz cloze"><div class="row"><small>${continuous?'不限量 · ':''}${sample?'示例 · ':''}${modes[m]}</small><button id="quit">退出</button></div>
   <p>每条短线填一个字母，填满自动跳到下一空。</p>
   <form>${items.map((w,i)=>`<div class="exercise">
     ${m===6?`<span>提示词　<b>${esc(w.en)}</b> · ${esc(w.zh)}　→　${esc(forms[i].meaning.split(' · ')[0].split(' ')[0])}</span>`:''}
@@ -265,16 +305,22 @@ document.addEventListener('keydown',e=>{
   if(el&&!(e.code==='Space'&&e.target.matches('button')&&e.target!==el)){e.preventDefault();el.click()}
 })
 function practice(items,mode,size,priority,sample,pool){
-  const queue=shuffle([...items])
+  let queue=shuffle([...items])
   if(priority){
     const rank=w=>w.due>Date.now()?3:w.log.at(-1)?.ok===false?0:w.log.length?1:2
     queue.sort((a,b)=>rank(a)-rank(b)||a.due-b.due)
   }
-  queue.length=size
-  let index=0,missed=[]
-  const total=queue.length
+  const continuous=size===Infinity?continuousPicker(queue):null
+  if(continuous)queue=[]
+  else queue.length=size
+  let index=0,missed=[],completed=0
   function next(){
     window.scrollTo(0,0)
+    if(continuous&&index===queue.length){
+      completed+=index
+      index=0
+      queue=continuous(mode===0||mode===6?5:1)
+    }
     const w=queue[index]
     if(!w){
       main.innerHTML=`<section class="quiz"><h1>本轮复习结束</h1><p>${sample?'示例未写入个人记录。':missed.length?'下次优先复习这些单词。':'已安排下次复习。'}</p>${missed.map(x=>'<p>'+esc(x.en)+'　'+esc(x.zh)+'</p>').join('')}${missed.length?'<button class="primary" id="retry">只练错词 →</button> ':''}<button id="back">返回复习</button></section>`
@@ -289,20 +335,20 @@ function practice(items,mode,size,priority,sample,pool){
     let m=mode
     if(mode<0){
       if(last?.ok===false)m=last.mode===6&&f?6:1
-      else if(!last)m=[5,2,g?0:1,f?6:3,1][index%5]
+      else if(!last)m=[5,2,g?0:1,f?6:3,1][(completed+index)%5]
       else m=rotation[(Math.max(0,rotation.indexOf(last.mode))+1)%rotation.length]
     }
     const advance=()=>{index++;next()}
     if(m===0||m===6){
       const batch=mode===-1?[w]:queue
       return clozeRound(batch,m,sample,wrong=>{
-        missed.push(...wrong)
+        if(!continuous)missed.push(...wrong)
         index+=batch.length
         next()
-      })
+      },continuous)
     }
     if(m===5){
-      main.innerHTML=`<section class="quiz flash"><div class="row"><small>语境闪卡</small><button id="quit">退出</button></div>
+      main.innerHTML=`<section class="quiz flash"><div class="row"><small>${continuous?'不限量 · ':''}语境闪卡</small><button id="quit">退出</button></div>
         <h2>${esc(w.en)}</h2><button id="listen">▷ 听读音</button>
         ${w.sentence?'<button id="clue">看例句</button>':''}
         <p id="context">先试着回忆这个词的意思。</p><button class="primary" id="flip">揭晓释义　Space</button><div id="reveal"></div></section>`
@@ -318,7 +364,7 @@ function practice(items,mode,size,priority,sample,pool){
         main.querySelectorAll('[data-rate]').forEach(b=>b.onclick=()=>{
           const r=Number(b.dataset.rate)
           remember(w,m,r,sample)
-          if(!r)missed.push(w)
+          if(!continuous&&!r)missed.push(w)
           advance()
         })
       }
@@ -329,7 +375,7 @@ function practice(items,mode,size,priority,sample,pool){
     const choices=shuffle([...new Set(pool.filter(x=>x.zh!==w.zh).map(x=>x[field]))]).slice(0,3)
     const pick=(m===2||m===3)&&choices.length>0
     const prompt=[null,w.zh,w.en,w.zh,'听发音，写出完整单词'][m]
-    main.innerHTML=`<section class="quiz"><div class="row"><small>${sample?'示例 · ':''}${modes[m]}</small><button id="quit">退出</button></div>
+    main.innerHTML=`<section class="quiz"><div class="row"><small>${continuous?'不限量 · ':''}${sample?'示例 · ':''}${modes[m]}</small><button id="quit">退出</button></div>
     <h2 class="focusWord">${esc(prompt)}</h2>
     ${m===2?'<button id="listen">▷ 听读音</button>':''}
     ${m===4?'<button id="audio">▷ 播放发音</button><p id="hint"></p>':''}
@@ -350,12 +396,12 @@ function practice(items,mode,size,priority,sample,pool){
     function grade(answer){
       const ok=norm(answer)===norm(target)||(m===2&&!pick&&answer.trim()&&target.split(/[，、；]/).some(s=>norm(s)===norm(answer)))
       remember(w,m,ok?2:0,sample,target)
-      if(!ok)missed.push(w)
+      if(!continuous&&!ok)missed.push(w)
       $('form').remove()
       const typed=norm(answer),expected=norm(target)
       const correction=!ok&&answer?`<p>你的答案　<del>${esc(answer)}</del></p><p>正确答案　<strong>${Array.from(expected).map((c,i)=>typed[i]===c?esc(c):'<mark>'+esc(c)+'</mark>').join('')}</strong></p>`:''
       $('#result').className=ok?'correct':'mistake'
-      $('#result').innerHTML=`${correction}<h3>${ok?'答对了':'再记一次'} · ${esc(w.en)}　${esc(w.zh)}</h3><p>${esc(w.sentence)}</p> ${phraseView(w)}${familyView(w)}${contextHtml(w)}<button class="primary" id="next">${index+1===total?'查看结果':'下一题 →'}</button>`
+      $('#result').innerHTML=`${correction}<h3>${ok?'答对了':'再记一次'} · ${esc(w.en)}　${esc(w.zh)}</h3><p>${esc(w.sentence)}</p> ${phraseView(w)}${familyView(w)}${contextHtml(w)}<button class="primary" id="next">${index+1===size?'查看结果':'下一题 →'}</button>`
       $('#result').insertAdjacentHTML('afterbegin','<button id="pronounce">▷ 听读音</button>')
       $('#pronounce').onclick=()=>speak(w.en)
       $('#next').onclick=advance

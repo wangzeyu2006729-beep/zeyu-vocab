@@ -306,6 +306,24 @@ for(const [en,entry,family,extra] of [
   null
  ],
  [
+  "bronze",
+  {
+   "pos": "n. / adj.",
+   "zh": "青铜，青铜制品；青铜制的，古铜色的",
+   "phrases": "the Bronze Age 青铜时代；a bronze sculpture 青铜雕塑",
+   "sentence": "Ancient artisans poured molten bronze into clay molds."
+  },
+  {
+   "pos": "n. / adj.",
+   "word": "bronzes",
+   "meaning": "复数 · 青铜艺术品",
+   "example": "The museum displays ancient Chinese ___ alongside pottery.",
+   "more": "作材料名时不可数，指青铜制品时可数；bronzed adj. 晒成古铜色的。",
+   "relation": "词形变化"
+  },
+  null
+ ],
+ [
   "cabinet",
   {
    "pos": "n.",
@@ -857,6 +875,24 @@ for(const [en,entry,family,extra] of [
   }
  ],
  [
+  "employment",
+  {
+   "pos": "n.",
+   "zh": "就业，工作；雇用；使用",
+   "phrases": "full employment 充分就业；employment opportunities 就业机会",
+   "sentence": "The growth of the port created new employment opportunities."
+  },
+  {
+   "pos": "n.",
+   "word": "employ",
+   "meaning": "动词 · 雇用，使用",
+   "example": "Researchers often ___ several methods to verify their findings.",
+   "more": "employee n. 雇员；employer n. 雇主；unemployment n. 失业；employed adj. 有工作的。",
+   "relation": "同族词"
+  },
+  null
+ ],
+ [
   "encompass",
   {
    "pos": "v.",
@@ -907,6 +943,60 @@ for(const [en,entry,family,extra] of [
    "example": "In many fish species, eggs are fertilized ___.",
    "more": "internal 内部的；external structure 外部结构。",
    "relation": "同族词"
+  },
+  null
+ ],
+ [
+  "fabricate",
+  {
+   "pos": "v.",
+   "zh": "制造，装配；捏造，伪造",
+   "phrases": "fabricate evidence 伪造证据；fabricate metal parts 制造金属零件",
+   "sentence": "Engineers use lasers to fabricate tiny sensors."
+  },
+  {
+   "pos": "v.",
+   "word": "fabrication",
+   "meaning": "名词 · 制造，捏造",
+   "example": "The ___ of computer chips requires extremely clean conditions.",
+   "more": "fabricated adj. 虚构的，人造的；fabricating 现在分词。结合宾语区分制造实物和捏造信息。",
+   "relation": "同族词"
+  },
+  null
+ ],
+ [
+  "falcon",
+  {
+   "pos": "n.",
+   "zh": "隼",
+   "phrases": "a peregrine falcon 游隼；a falcon nest 隼巢",
+   "sentence": "The falcon folded its wings and dived toward its prey."
+  },
+  {
+   "pos": "n.",
+   "word": "falcons",
+   "meaning": "复数 · 隼",
+   "example": "Several ___ nested on the cliffs above the river.",
+   "more": "falconer n. 驯隼人；falconry n. 驯鹰术。",
+   "relation": "词形变化"
+  },
+  null
+ ],
+ [
+  "faucet",
+  {
+   "pos": "n.",
+   "zh": "水龙头（美式英语）",
+   "phrases": "a leaky faucet 漏水的水龙头；turn off the faucet 关掉水龙头",
+   "sentence": "A dripping faucet can waste several liters of water a day."
+  },
+  {
+   "pos": "n.",
+   "word": "faucets",
+   "meaning": "复数 · 水龙头",
+   "example": "The university installed water-saving ___ in all residence halls.",
+   "more": "英式英语常用 tap；a dripping faucet 指滴水的水龙头。",
+   "relation": "词形变化"
   },
   null
  ],
@@ -1149,6 +1239,24 @@ for(const [en,entry,family,extra] of [
    "note": "infer → inferred / inferring，双写 r。作者暗示用 imply，读者推断用 infer。",
    "relation": "用法拓展"
   }
+ ],
+ [
+  "influx",
+  {
+   "pos": "n.",
+   "zh": "大量涌入，流入",
+   "phrases": "an influx of visitors 游客大量涌入；a sudden influx of capital 资金突然流入",
+   "sentence": "The discovery of gold led to an influx of miners into the region."
+  },
+  {
+   "pos": "n.",
+   "word": "influxes",
+   "meaning": "复数 · 多次涌入",
+   "example": "Seasonal ___ of tourists put pressure on local water supplies.",
+   "more": "常用 an influx of 加人或事物；反义词 outflow 指流出。",
+   "relation": "词形变化"
+  },
+  null
  ],
  [
   "inherent",
@@ -1425,6 +1533,24 @@ for(const [en,entry,family,extra] of [
    "note": "a lump of clay 一块黏土；a lump sum 一次性支付的款项。",
    "relation": "用法拓展"
   }
+ ],
+ [
+  "mascot",
+  {
+   "pos": "n.",
+   "zh": "吉祥物，代表团队的形象",
+   "phrases": "a team mascot 球队吉祥物；the official mascot 官方吉祥物",
+   "sentence": "The students chose a falcon as their school mascot."
+  },
+  {
+   "pos": "n.",
+   "word": "mascots",
+   "meaning": "复数 · 吉祥物",
+   "example": "Many universities choose local animals as their ___.",
+   "more": "mascot 常指代表学校或球队的人、动物或卡通形象。",
+   "relation": "词形变化"
+  },
+  null
  ],
  [
   "material",
@@ -1847,6 +1973,24 @@ for(const [en,entry,family,extra] of [
   }
  ],
  [
+  "prank",
+  {
+   "pos": "n. / v.",
+   "zh": "恶作剧；对…搞恶作剧",
+   "phrases": "play a prank on someone 对某人搞恶作剧；a practical joke 恶作剧",
+   "sentence": "Students hid the school mascot’s costume as a prank."
+  },
+  {
+   "pos": "n. / v.",
+   "word": "prankster",
+   "meaning": "名词 · 爱搞恶作剧的人",
+   "example": "The ___ secretly replaced the classroom clock with a toy.",
+   "more": "pranks 复数；pranked 过去式和过去分词。",
+   "relation": "同族词"
+  },
+  null
+ ],
+ [
   "precipitation",
   {
    "pos": "n.",
@@ -1985,6 +2129,24 @@ for(const [en,entry,family,extra] of [
   null
  ],
  [
+  "pull off",
+  {
+   "pos": "短语动词",
+   "zh": "成功做到难事；扯下，脱下",
+   "phrases": "pull off a victory 艰难取胜；pull it off 成功办到",
+   "sentence": "The drama club managed to pull off an ambitious production on a small budget."
+  },
+  {
+   "pos": "短语动词",
+   "word": "pulled off",
+   "meaning": "过去式 · 成功完成",
+   "example": "Despite the short notice, the students ___ a successful concert.",
+   "more": "pulling off 现在分词；代词作宾语时放在中间，如 pull it off。",
+   "relation": "词组"
+  },
+  null
+ ],
+ [
   "rapid",
   {
    "pos": "adj.",
@@ -2097,6 +2259,24 @@ for(const [en,entry,family,extra] of [
    "note": "作动词时直接接比较对象；作名词时指对手。",
    "relation": "用法拓展"
   }
+ ],
+ [
+  "rivalry",
+  {
+   "pos": "n.",
+   "zh": "竞争，敌对关系",
+   "phrases": "intense rivalry 激烈竞争；rivalry between species 物种间的竞争",
+   "sentence": "Trade rivalry between the two ports intensified during the eighteenth century."
+  },
+  {
+   "pos": "n.",
+   "word": "rival",
+   "meaning": "名词 · 竞争对手",
+   "example": "The male bird sings to warn a ___ away from its territory.",
+   "more": "rivalries 复数；rival v. 与…匹敌；rival adj. 竞争的。",
+   "relation": "同族词"
+  },
+  null
  ],
  [
   "sanitation",
@@ -2639,6 +2819,24 @@ for(const [en,entry,family,extra] of [
   null
  ],
  [
+  "vanish",
+  {
+   "pos": "v.",
+   "zh": "消失，突然不见；灭绝",
+   "phrases": "vanish from sight 从视野中消失；vanish without a trace 消失得无影无踪",
+   "sentence": "Small ponds may vanish during a prolonged drought."
+  },
+  {
+   "pos": "v.",
+   "word": "vanished",
+   "meaning": "过去式 · 消失了",
+   "example": "The island ___ beneath the waves during the eruption.",
+   "more": "vanishes 第三人称单数；vanishing 现在分词；vanish 通常是不及物动词。",
+   "relation": "词形变化"
+  },
+  null
+ ],
+ [
   "variation",
   {
    "pos": "n.",
@@ -2859,6 +3057,7 @@ function wordRow(raw,i){
   const note=raw.zh&&raw.zh!==w.zh?'<p>原笔记 · '+esc(raw.zh)+'</p>':''
   const reference=entry&&entry.zh!==w.zh?'<p>参考释义 · '+esc(entry.zh)+'</p>':''
   return `<article><div><b>${esc(w.en)}</b>　<span>${esc(entry?.pos)}</span> ${esc(w.zh)||'待补释义'}
+    ${w.log.length?'<p><small>'+errorSummary(w)+'</small></p>':''}
     ${phraseView(w)}<p>${esc(w.sentence)}</p>
     ${entry?`<details><summary>词形与用法 · ${esc(familyOf(w).word)}</summary>${familyView(w)}${contextHtml(w)}${note}${reference}<span>${esc(w.source)}</span></details>`:'<span>'+esc(w.source)+'</span>'}
     </div><button data-i="${i}">编辑</button></article>`
