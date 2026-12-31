@@ -144,6 +144,24 @@ for(const [en,entry,family,extra] of [
   null
  ],
  [
+  "archaeological",
+  {
+   "pos": "adj.",
+   "zh": "考古学的，与考古有关的",
+   "phrases": "an archaeological site 考古遗址；archaeological evidence 考古证据",
+   "sentence": "Charred seeds from an archaeological site reveal what early farmers grew."
+  },
+  {
+   "pos": "adj.",
+   "word": "archaeology",
+   "meaning": "名词 · 考古学",
+   "example": "The study of past human societies through material remains is called ___.",
+   "more": "archaeologist n. 考古学家；archaeologically adv. 从考古学角度看；美式拼写也可用 archeological。",
+   "relation": "同族词"
+  },
+  null
+ ],
+ [
   "archaeologist",
   {
    "pos": "n.",
@@ -214,6 +232,24 @@ for(const [en,entry,family,extra] of [
    "note": "-er 表示人。astronomy 是学科名称。",
    "relation": "用法拓展"
   }
+ ],
+ [
+  "atmospheric",
+  {
+   "pos": "adj.",
+   "zh": "大气的，大气层的；有氛围的",
+   "phrases": "atmospheric pressure 大气压；atmospheric carbon dioxide 大气中的二氧化碳",
+   "sentence": "As a balloon rises, atmospheric pressure decreases."
+  },
+  {
+   "pos": "adj.",
+   "word": "atmosphere",
+   "meaning": "名词 · 大气层，气氛",
+   "example": "Earth’s ___ contains more nitrogen than oxygen.",
+   "more": "atmospheres 大气层（复数）；atmospheric conditions 大气状况；atmospherically adv. 在大气方面。",
+   "relation": "同族词"
+  },
+  null
  ],
  [
   "be",
@@ -426,6 +462,24 @@ for(const [en,entry,family,extra] of [
    "meaning": "副词 · 通常，普遍地",
    "example": "This species is ___ found near rivers.",
    "more": "uncommon adj. 不常见的；it is common for someone to do 某人做某事很常见。",
+   "relation": "同族词"
+  },
+  null
+ ],
+ [
+  "composer",
+  {
+   "pos": "n.",
+   "zh": "作曲家，作曲者",
+   "phrases": "a classical composer 古典音乐作曲家；a film composer 电影配乐作曲家",
+   "sentence": "The composer used flutes to imitate the calls of birds."
+  },
+  {
+   "pos": "n.",
+   "word": "compose",
+   "meaning": "动词 · 作曲，创作",
+   "example": "The director asked her to ___ music for the film.",
+   "more": "composers 作曲家（复数）；composition n. 乐曲，作品，组成；be composed of 由…组成。",
    "relation": "同族词"
   },
   null
@@ -1095,6 +1149,24 @@ for(const [en,entry,family,extra] of [
    "note": "infer → inferred / inferring，双写 r。作者暗示用 imply，读者推断用 infer。",
    "relation": "用法拓展"
   }
+ ],
+ [
+  "inherent",
+  {
+   "pos": "adj.",
+   "zh": "固有的，内在的",
+   "phrases": "be inherent in …所固有的；an inherent limitation 固有的局限",
+   "sentence": "Some uncertainty is inherent in any estimate of past temperatures."
+  },
+  {
+   "pos": "adj.",
+   "word": "inherently",
+   "meaning": "副词 · 本质上，内在地",
+   "example": "Estimates based on small samples are ___ uncertain.",
+   "more": "inherent 修饰名词，inherently 常修饰形容词。注意区别 inherited 遗传的、继承的。",
+   "relation": "同族词"
+  },
+  null
  ],
  [
   "inhibit",
@@ -1823,6 +1895,24 @@ for(const [en,entry,family,extra] of [
   }
  ],
  [
+  "predict",
+  {
+   "pos": "v.",
+   "zh": "预测，预言",
+   "phrases": "predict the outcome 预测结果；predict that 预测…",
+   "sentence": "Scientists use ocean temperatures to predict changes in rainfall."
+  },
+  {
+   "pos": "v.",
+   "word": "prediction",
+   "meaning": "名词 · 预测，预言",
+   "example": "The team tested its ___ against observations from satellites.",
+   "more": "predicted 过去式和过去分词；predictable adj. 可预测的；predictive adj. 有预测作用的；unpredictable adj. 难以预测的。",
+   "relation": "同族词"
+  },
+  null
+ ],
+ [
   "press",
   {
    "pos": "v.",
@@ -2129,6 +2219,42 @@ for(const [en,entry,family,extra] of [
   }
  ],
  [
+  "sewage",
+  {
+   "pos": "n.",
+   "zh": "生活污水，污水中的废物",
+   "phrases": "raw sewage 未经处理的污水；sewage treatment 污水处理",
+   "sentence": "Untreated sewage can reduce oxygen levels in rivers."
+  },
+  {
+   "pos": "n.",
+   "word": "sewer",
+   "meaning": "名词 · 下水道",
+   "example": "The city built a new ___ to carry wastewater to the treatment plant.",
+   "more": "sewage 是不可数名词，指污水；sewer 指管道，sewerage 指排污系统。",
+   "relation": "相关词"
+  },
+  null
+ ],
+ [
+  "signal",
+  {
+   "pos": "n. / v.",
+   "zh": "信号，迹象；发信号，表明",
+   "phrases": "a warning signal 警示信号；signal a change 表明发生变化",
+   "sentence": "A sudden drop in air pressure can signal an approaching storm."
+  },
+  {
+   "pos": "n. / v.",
+   "word": "signaling",
+   "meaning": "现在分词 · 发出信号",
+   "example": "The bees were ___ the location of food to other workers.",
+   "more": "signals 信号（复数），表明（第三人称单数）；signaled 过去式和过去分词；英式拼写为 signalling、signalled。",
+   "relation": "词形变化"
+  },
+  null
+ ],
+ [
   "societal",
   {
    "pos": "adj.",
@@ -2271,6 +2397,24 @@ for(const [en,entry,family,extra] of [
    "note": "swap → swapped，双写 p 再加 ed。",
    "relation": "用法拓展"
   }
+ ],
+ [
+  "symphony",
+  {
+   "pos": "n.",
+   "zh": "交响曲；交响乐团（简称）",
+   "phrases": "a symphony orchestra 交响乐团；perform a symphony 演奏交响曲",
+   "sentence": "The final movement of the symphony returns to the opening theme."
+  },
+  {
+   "pos": "n.",
+   "word": "symphonic",
+   "meaning": "形容词 · 交响乐的",
+   "example": "The orchestra performed a ___ poem inspired by the sea.",
+   "more": "symphonies 是复数，注意 y 变为 ies。symphony 指作品时，movement 指其中的乐章。",
+   "relation": "同族词"
+  },
+  null
  ],
  [
   "technique",
